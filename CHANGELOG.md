@@ -2,6 +2,13 @@
 
 As versões mais novas ficam em cima.
 
+## 1.6.1 · 10/11/2026 · Preparação para a Play Store
+
+### Mudanças
+- **Fim do modo de teste:** heróis, mapas, magias e familiares agora começam bloqueados e são liberados com ouro, como na versão final.
+- **Anúncios de verdade no app Android**, pelo Google AdMob. No navegador continua a simulação.
+- **Política de privacidade** publicada no site, na página `privacidade.html`.
+
 ## 1.6.0 · 10/11/2026 · Reforços do fim da noite
 
 ### Novidades

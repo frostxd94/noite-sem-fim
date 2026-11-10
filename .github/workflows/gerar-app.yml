@@ -1,0 +1,93 @@
+# Monta o app Android do Noite Sem Fim na nuvem do GitHub.
+# Roda sozinho a cada envio de arquivos, ou pelo botão "Run workflow" na aba Actions.
+# Resultado: na página da execução, em "Artifacts", baixe "noite-sem-fim-android".
+name: Gerar app Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Avisos antes de publicar
+        run: |
+          if grep -q "const TEST_UNLOCK_ALL = true" www/index.html; then
+            echo "::warning::Modo de teste ligado (TEST_UNLOCK_ALL = true): tudo vem liberado de graça. Desligue antes de mandar para a produção."
+          fi
+          if grep -q "testing: true" www/monetizacao.js; then
+            echo "::warning::Anúncios em modo de teste (testing: true em www/monetizacao.js). Não geram dinheiro."
+          fi
+
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+
+      - name: Copiar fontes
+        run: node scripts/copy-fonts.js
+
+      - name: Criar projeto Android
+        run: npx cap add android
+
+      - name: Ícone e tela de abertura
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#140a22' --splashBackgroundColor '#07050a' --splashBackgroundColorDark '#07050a'
+
+      - name: Sincronizar o jogo
+        run: |
+          npx cap sync android
+          node scripts/configurar-android.js
+
+      - name: Número da versão
+        run: |
+          NOME=$(node -p "require('./package.json').version")
+          CODIGO=${{ github.run_number }}
+          sed -i -E "s/versionCode [0-9]+/versionCode $CODIGO/; s/versionName \"[^\"]*\"/versionName \"$NOME\"/" android/app/build.gradle
+          echo "Versão $NOME (código $CODIGO)"
+          grep -E "versionCode|versionName" android/app/build.gradle
+
+      - name: Montar e assinar
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Sem chave de assinatura (segredo KEYSTORE_BASE64). Gerei só um APK de teste, que não serve para a Play Store. Rode antes o 'Criar chave de assinatura'."
+            ./gradlew assembleDebug --no-daemon
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          SIGN="-Pandroid.injected.signing.store.file=$RUNNER_TEMP/upload.jks \
+                -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD \
+                -Pandroid.injected.signing.key.alias=noitesemfim \
+                -Pandroid.injected.signing.key.password=$KEYSTORE_PASSWORD"
+          ./gradlew bundleRelease assembleRelease --no-daemon $SIGN
+          rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Juntar os arquivos
+        run: |
+          mkdir -p saida
+          cp android/app/build/outputs/bundle/release/*.aab saida/noite-sem-fim.aab 2>/dev/null || true
+          cp android/app/build/outputs/apk/release/*.apk saida/noite-sem-fim.apk 2>/dev/null || true
+          cp android/app/build/outputs/apk/debug/*.apk saida/noite-sem-fim-TESTE.apk 2>/dev/null || true
+          ls -la saida
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noite-sem-fim-android
+          path: saida/
+          retention-days: 30

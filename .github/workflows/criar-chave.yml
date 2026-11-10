@@ -1,0 +1,50 @@
+# Cria a chave de assinatura do app (só uma vez na vida do app).
+# Antes de rodar: cadastre o segredo KEYSTORE_PASSWORD (a senha que você escolher).
+# Depois: baixe o arquivo em "Artifacts", guarde com backup e cadastre o segredo KEYSTORE_BASE64.
+name: Criar chave de assinatura
+
+on:
+  workflow_dispatch:
+
+jobs:
+  chave:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - name: Conferir
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "::error::Já existe uma chave cadastrada (KEYSTORE_BASE64). Não vou criar outra: o app precisa usar sempre a mesma."
+            exit 1
+          fi
+          if [ ${#KEYSTORE_PASSWORD} -lt 8 ]; then
+            echo "::error::Cadastre antes o segredo KEYSTORE_PASSWORD, com pelo menos 8 caracteres."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Criar a chave
+        run: |
+          mkdir chave
+          keytool -genkeypair -v -keystore chave/noite-sem-fim-upload.jks -storetype PKCS12 \
+            -alias noitesemfim -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
+            -dname "CN=Noite Sem Fim"
+          base64 -w 0 chave/noite-sem-fim-upload.jks > chave/KEYSTORE_BASE64.txt
+          cat > chave/LEIA.txt <<'EOF'
+          noite-sem-fim-upload.jks = sua chave de envio (upload key). Guarde em 2 lugares seguros.
+          KEYSTORE_BASE64.txt = o mesmo arquivo em texto. Copie TODO o conteúdo para o segredo KEYSTORE_BASE64 do GitHub.
+          Apelido (alias) da chave: noitesemfim. A senha é a que você cadastrou em KEYSTORE_PASSWORD.
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chave-de-assinatura
+          path: chave/
+          retention-days: 1

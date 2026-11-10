@@ -1639,7 +1639,7 @@ let SAVE = loadSave();
 { const o=SAVE.opt, c=v=>Math.max(0,Math.min(1,+v)); VOL.mus=isFinite(+o.mus)?c(o.mus):1; VOL.sfx=isFinite(+o.sfx)?c(o.sfx):1; muted=!!o.mute; }
 function saveOpt(){ SAVE.opt={mus:VOL.mus,sfx:VOL.sfx,mute:muted}; saveGame(); if(MUS.bus) MUS.bus.gain.value=0.45*VOL.mus; }
 // MODO TESTE: libera todos os personagens sem gravar no save. Mude para false antes de publicar.
-const TEST_UNLOCK_ALL = true;
+const TEST_UNLOCK_ALL = false;
 // UNLOCK é o que o jogo consulta de verdade; começa igual ao modo teste (e os testes podem desligar sem mexer no arquivo)
 let UNLOCK = TEST_UNLOCK_ALL;
 const owns = id => UNLOCK || !!SAVE.chars[id];

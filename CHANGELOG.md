@@ -1,0 +1,168 @@
+# Noite Sem Fim: histórico de mudanças
+
+As versões mais novas ficam em cima.
+
+## 1.6.0 · 10/11/2026 · Reforços do fim da noite
+
+### Novidades
+- **3 inimigos novos nos minutos finais**, cada um com ficha no Códex:
+- **Carniçal Explosivo (a partir de 6:00):** corre até você, para e explode depois de 0,75 s. Um círculo vermelho mostra a área. Se morrer com o pavio aceso, explode do mesmo jeito.
+- **Arqueiro da Legião (a partir de 7:00):** fica longe e dispara 3 flechas vermelhas em leque a cada 2,4 s.
+- **Gárgula (a partir de 8:00):** marca uma linha no chão e mergulha em você em alta velocidade.
+
+### Balanceamento
+- Depois dos 8:00, cerca de 1 em cada 6 inimigos comuns é um dos três novos.
+- O Necromante pode levantar Arqueiros e Gárgulas como aliados.
+
+## 1.5.0 · 10/11/2026 · Magias compradas e preços novos
+
+### Novidades
+- **Magias compradas com ouro:** 10 magias agora começam bloqueadas e são compradas no Códex, aba Magias. Enquanto não é comprada, a magia não aparece nas opções ao subir de nível.
+- **Magias que já vêm liberadas:** Orbe Arcano, Aura Sagrada, Bola de Fogo, Nova Glacial e Fúria da Terra. A Ampulheta continua vindo com o Cronos.
+- **Heróis pelo Códex:** a aba Heróis ganhou o botão de compra em cada linha. A compra na tela Jogar continua igual.
+
+### Balanceamento
+- **Preços novos para tudo**, pensados para levar uns 3 meses jogando cerca de 20 minutos por dia (perto de 250 de ouro por dia). A soma de tudo é 22.575 de ouro.
+- **Heróis:** de 300 (Midas) a 1.000 (Arcanista). Antes, de 150 a 450.
+- **Magias:** 500 (Corrente Sombria, Mordida Vampiro, Lanças de Osso, Chuva de Flechas), 600 (Raízes Famintas), 750 (Meteoro, Pilar de Luz), 800 (Buraco Negro), 900 (Tornado) e 1.000 (Relâmpago).
+- **Familiares:** Coruja 550, Morcego de Estimação 600 e Gato Preto 650. Antes, 400 a 500.
+- **Pactos da loja:** ficaram mais baratos, porque o ouro agora rende menos. O primeiro nível custa de 30 a 60 (antes, de 50 a 100).
+
+## 1.4.5 · 10/11/2026 · Magias de área mais fracas
+
+### Balanceamento
+- **Magias de área: 33% menos dano**, em todos os níveis e também nas evoluções. Vale para 11 magias: Aura Sagrada, Relâmpago, Bola de Fogo, Fúria da Terra, Buraco Negro, Meteoro, Tornado, Chuva de Flechas Sombrias, Pilar de Luz Sagrada, Lanças de Osso e Raízes Famintas.
+- O corte inclui o dano das chamas da Bola de Fogo e do Meteoro, a explosão final do Buraco Negro e o dano contínuo da Floresta Devastadora.
+- Ficam como estavam as magias de alvo único ou projétil: Orbe Arcano, Nova Glacial, Corrente Sombria e Mordida Vampiro.
+
+## 1.4.4 · 10/11/2026 · Abas do Códex
+
+### Correções
+- **Abas cortadas no Códex:** no computador, a aba Relíquias aparecia só com a letra "R" e a de Conquistas ficava fora da tela, sem como rolar para o lado. Agora as 9 abas aparecem sempre, em duas fileiras.
+- No celular, as abas viraram uma fileira só de ícones que cabe inteira na tela, com o nome da aba aberta escrito logo abaixo. Antes, as últimas abas também ficavam escondidas.
+- No Ranking, as abas dos mapas ganharam a miniatura de cada mapa.
+
+## 1.4.3 · 10/11/2026 · Chefes mais perigosos
+
+### Melhorias
+- **Projéteis inimigos em vermelho:** as bolas de fogo da Bruxa da Névoa e os anéis de projéteis dos chefes agora são vermelhos e piscam, para não se confundirem com as magias do herói.
+
+### Balanceamento
+- **Dano dos chefes: +33%**, no toque e em todas as habilidades. Vale para todos, incluindo o Ceifador e a Lua de Sangue.
+- **Velocidade dos chefes: +20%** em cima do aumento anterior. Agora andam 50% mais rápido que o valor base. O Ceifador continua na velocidade de antes.
+- **Magias dos chefes preparadas na metade do tempo:** o aviso no chão dura metade do que durava, e o chefe fica parado só metade do tempo ao conjurar. Vale para todos os chefes.
+
+## 1.4.2 · 10/11/2026 · Ouro mais raro
+
+### Balanceamento
+- **Ouro ganho jogando: 85% a menos.** Cada moeda coletada agora vale 0,15 de ouro, então 100 moedas viram 15 de ouro. O contador da partida já mostra o valor em ouro.
+- O mesmo corte vale para os bônus: vitória de 150 para 23, final secreto de 500 para 75, Desafio Diário de 300 para 45 e Carta Misteriosa de 50 para 8.
+- As recompensas das conquistas também caíram 85%, arredondadas de 5 em 5: vão de 10 a 150 de ouro (antes, de 50 a 1.000).
+- Os preços da loja, dos heróis e dos familiares não mudaram. O ouro comprado no Tesouro Real também não.
+
+## 1.4.1 · 10/11/2026 · Banquete automático
+
+### Melhorias
+- **Banquete automático:** quando você sobe de nível e não há mais nada para aprender, o jogo aplica o Banquete (vida cheia) sozinho e a partida segue, sem abrir a tela de escolha. Aparece só o aviso "BANQUETE!" em cima do herói.
+
+## 1.4.0 · 10/11/2026 · Setas, reroll e chefes mais agressivos
+
+### Novidades
+- **Seta do chefe:** quando o chefe está fora da tela, uma seta vermelha na borda mostra a direção, com o retrato dele.
+- **Seta do baú:** o baú do chefe e o baú de elite ganham uma seta dourada na borda enquanto estiverem fora da tela.
+- **Trocar opções (reroll):** ao subir de nível, um botão troca as opções por outras. São 3 trocas por partida. No teclado, tecla R.
+
+### Balanceamento
+- **Chefes mais rápidos:** todos andam 25% mais rápido, menos o Ceifador.
+- **Chefes atacam mais:** a recarga das habilidades caiu pela metade, para todos os chefes, incluindo o Ceifador e a Lua de Sangue.
+
+## 1.3.1 · 10/11/2026 · Códex mais claro
+
+### Correções
+- **Compra no item errado:** no computador, o Códex trocava a seleção só de passar o mouse por cima de uma linha. Ao levar o mouse até o botão "Comprar", a compra ia para a última linha tocada. Agora a seleção só muda com clique, toque ou Enter. O Ranking tinha o mesmo comportamento e também foi corrigido.
+
+### Melhorias
+- **Loja do Alquimista:** cada pacto tem o próprio botão de compra na linha, com o preço. O botão fica cinza, com o preço em vermelho, quando falta ouro, e a linha mostra "Máximo" quando não há mais níveis.
+- O painel do pacto mostra o bônus de agora ao lado do bônus do próximo nível, o preço, o seu ouro e quanto falta.
+- Depois da compra, a linha pisca e aparece uma mensagem com o novo nível e o bônus.
+- **Familiares:** cada linha tem o botão "Comprar", "Levar" ou "✓ Na partida".
+
+## 1.3.0 · 10/11/2026 · Configurações
+
+### Novidades
+- **Configurações:** botão novo no canto do menu inicial. Dá para ajustar o volume da música e o volume dos efeitos, cada um de 0 a 100%, e silenciar tudo de uma vez.
+- O jogo guarda os volumes e o silenciar. Antes, o som voltava ligado toda vez que o jogo abria.
+
+### Melhorias
+- **Baú do chefe:** a tela de recompensa foi refeita no visual da Pausa, com a roleta de 1, 3 ou 5 melhorias, a lista do que veio, a cura do baú e a relíquia encontrada.
+- **Tesouro Real:** a tela de compras foi refeita no visual da Pausa, com o seu ouro no topo e o preço de cada oferta à direita. No navegador, ela avisa que as compras só funcionam no app.
+
+## 1.2.0 · 10/11/2026 · Balanceamento
+
+Ajustes feitos a partir de 128 partidas jogadas por um robô. Os números do teste estão em `balanceamento.md`.
+
+### A noite
+- O primeiro chefe da noite tem 20% menos vida.
+- O primeiro elite aparece aos 1:30 (antes, 1:00).
+- Depois dos 5:00 a noite aperta: a vida dos monstros cresce 50% por minuto (antes, 40%) e surge um elite a cada 25 s (antes, a cada 35 a 50 s).
+
+### Heróis
+- **Ladino das Sombras:** a invisibilidade ao levar dano dura 0,6 s (antes, 1 s) e só acontece uma vez a cada 3 s.
+- **Arcanista:** o +1 projétil, alvo, salto ou pilar vale só para magias no nível 3 ou mais.
+- **Bruxa do Pântano:** a aura de lama agora também envenena, com 3 de dano por segundo, +0,5 por nível do herói.
+- **Alquimista:** a magia sorteada no começo já vem no nível 2.
+- **Cronos:** a Ampulheta recarrega 2 s mais rápido em todos os níveis.
+- **Domadora de Feras:** o lobo tem 20% mais vida e dano.
+
+### Magias
+- **Nova Glacial:** dano de 10 + 6 por nível (antes, 7 + 4). Cada estilhaço atravessa 3 inimigos (antes, 2).
+- **Aura Sagrada:** dano de 5 + 3 por nível (antes, 3 + 2).
+- **Mordida Vampiro:** com menos inimigos do que mordidas, as que sobram vão no mesmo alvo. A cura não muda.
+- **Corrente Sombria:** sem outro inimigo por perto, a corrente volta a bater no mesmo alvo, até metade dos saltos.
+- **Relâmpago e Tornado:** 10% menos dano em todos os níveis.
+- **Inferno:** cada inimigo só sofre a queimadura de uma área de chamas por vez.
+- **Ira da Montanha:** cada fileira de pilares acerta o mesmo inimigo no máximo 2 vezes.
+
+## 1.1.0 · 10/11/2026 · A Lua de Sangue
+
+### Novidades
+- **Final secreto:** quem chega ao amanhecer com 3 magias evoluídas enfrenta a Lua de Sangue, com tela de vitória e conquista próprias.
+- **8 evoluções novas:** Ira da Montanha, Correntes do Abismo, Singularidade, Apocalipse, Tempestade de Flechas, Aurora Eterna, Catedral de Ossos e Fim dos Tempos. Agora as 16 magias evoluem.
+- **6 relíquias novas:** Máscara do Carrasco, Lanterna das Almas, Dado Viciado, Sino de Prata, Garra do Lobo e Trevo Negro.
+- **Sinergias entre magias:** Estilhaço, Tempestade de Fogo, Esmagamento e Juízo Sagrado, com aba no Códex e aviso no cartão de nível.
+- **Familiares:** Coruja, Gato Preto e Morcego de Estimação, comprados com ouro no Códex.
+- **Esquiva:** toque duplo na tela ou tecla Q, com recarga de 4 s.
+- **Perigos em cada cenário:** tumbas amaldiçoadas no Cemitério, árvores que param projéteis na Floresta, espinhos no Castelo e poças de lama no Pântano.
+- **Clima:** vagalumes no Cemitério, folhas na Floresta, cinzas no Castelo e chuva no Pântano.
+- **Perfil do Caçador:** botão novo no menu, com totais, favoritos e coleção.
+- **Compartilhar resultado:** botão nas telas de fim de partida que monta uma imagem com herói, números e arsenal.
+- **Aviso de novo recorde** de tempo ou de abates durante a partida.
+- **2 conquistas novas:** Alquimia de Batalha e Eclipse.
+
+### Melhorias
+- Entrada dos chefes com barras de cinema, retrato e nome batendo na tela.
+- Morte do herói em câmera fechada e sem cor, antes da Segunda Chance.
+- A música ganha camadas com o tempo de partida, com o chefe ferido e com combo acima de 100.
+- O Relâmpago mira primeiro nos inimigos lentos ou congelados quando você também tem a Nova Glacial.
+
+### Correções
+- No celular em pé, as relíquias cobriam os ícones das passivas. Agora elas têm uma linha própria.
+
+## 1.0.1 · 09/11/2026
+
+### Novidades
+- **Magia nova:** Raízes Famintas, com a evolução Floresta Devastadora.
+- **3 inimigos novos:** Legionário, Invocador de Ossos e Mímico.
+- **Parede de morcegos:** uma linha de morcegos atravessa a tela e é preciso achar o buraco.
+- **Ciclo da noite:** a tela escurece e a névoa sobe com o passar do tempo.
+- Câmera lenta e chuva de moedas no golpe final de cada chefe.
+- O cartão de nível avisa quando uma magia pode evoluir e o que falta para isso.
+
+### Melhorias
+- Telas de Segunda Chance, escolha de feitiço, fim de partida, vitória, Desafio Diário, Códex e Ranking refeitas no visual da Pausa.
+- Ícones novos para Mordida Vampiro, Meteoro e Corrente Sombria.
+- Zumbi com os braços mais curtos.
+
+### Correções
+- O Códex mostrava só 1 item por aba em telas pequenas.
+- No celular, partes do HUD ficavam umas por cima das outras. O botão de habilidade foi para o canto inferior esquerdo.

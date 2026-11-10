@@ -1,0 +1,9 @@
+{
+  "appId": "com.noitesemfim.jogo",
+  "appName": "Noite Sem Fim",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#07050a",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

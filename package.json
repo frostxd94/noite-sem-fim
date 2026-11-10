@@ -1,0 +1,27 @@
+{
+  "name": "noite-sem-fim",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Noite Sem Fim - jogo de sobrevivência em pixel art",
+  "scripts": {
+    "fonts": "node scripts/copy-fonts.js",
+    "android:setup": "npx cap add android && node scripts/configurar-android.js",
+    "sync": "node scripts/copy-fonts.js && npx cap sync android && node scripts/configurar-android.js",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "cordova-plugin-purchase": "^13.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@fontsource/jersey-10": "^5.0.0",
+    "@fontsource/pixelify-sans": "^5.0.0"
+  }
+}

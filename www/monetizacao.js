@@ -6,11 +6,11 @@
 // =====================================================================
 window.MONETIZACAO = {
   admob: {
-    appId:          'ca-app-pub-3940256099942544~3347511713', // ID do APP no AdMob (tem "~")
-    rewardedRevive: 'ca-app-pub-3940256099942544/5224354917', // bloco "Premiado" - renascer
-    rewardedGold:   'ca-app-pub-3940256099942544/5224354917', // bloco "Premiado" - dobrar ouro
-    interstitial:   'ca-app-pub-3940256099942544/1033173712', // bloco "Intersticial" - entre partidas
-    testing: true,
+    appId:          'ca-app-pub-5203714045531478~5815684365', // ID do APP no AdMob (tem "~")
+    rewardedRevive: 'ca-app-pub-5203714045531478/3139605472', // bloco "Premiado" - renascer
+    rewardedGold:   'ca-app-pub-5203714045531478/8599815719', // bloco "Premiado" - dobrar ouro
+    interstitial:   'ca-app-pub-5203714045531478/8254320458', // bloco "Intersticial" - entre partidas
+    testing: false,
     interstitialEvery: 3,   // mostra o intersticial a cada N partidas
   },
   // IDs dos produtos: crie EXATAMENTE com esses IDs no Play Console > Monetizar > Produtos no app

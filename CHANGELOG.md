@@ -2,6 +2,13 @@
 
 As versões mais novas ficam em cima.
 
+## 1.7.0 · 11/11/2026 · Códigos de resgate
+
+### Novidades
+- **Códigos do jogo:** a tela de Configurações ganhou o campo "Códigos". Digite o código e toque em Resgatar para ganhar a recompensa. Cada código vale uma vez.
+- **Primeiro código: METROPOLITANAFM**, que dá 10.000 de ouro.
+- Não importa se o código é digitado com letras minúsculas ou com espaços.
+
 ## 1.6.2 · 11/11/2026 · Machadada do Berserker
 
 ### Mudanças

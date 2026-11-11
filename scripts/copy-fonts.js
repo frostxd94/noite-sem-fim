@@ -12,6 +12,8 @@ const wanted = [
   { pkg: '@fontsource/pixelify-sans', match: /pixelify-sans-latin-700-normal\.woff2$/, as: 'pixelify-700.woff2' },
   // Números do jogo (o 3 e o 8 ficam bem diferentes): ver o script no topo do www/index.html
   { pkg: '@fontsource/jersey-10', match: /jersey-10-latin-400-normal\.woff2$/, as: 'jersey10.woff2' },
+  // Fonte do COMBO (estilo fliperama 8-bit)
+  { pkg: '@fontsource/press-start-2p', match: /press-start-2p-latin-400-normal\.woff2$/, as: 'pressstart2p.woff2' },
 ];
 
 let ok = true;

@@ -2,6 +2,12 @@
 
 As versões mais novas ficam em cima.
 
+## 1.6.2 · 11/11/2026 · Machadada do Berserker
+
+### Mudanças
+- **Berserker com ataque novo, a Machadada:** em vez de arremessar o machado em linha, ele crava o machado no chão à frente e acerta todos os inimigos numa área, empurrando para longe. A tela treme, o chão racha e o machado fica cravado por um instante.
+- Dano de 24 por golpe (antes, 20), a cada 1,4 s (antes, 1,5 s). O bônus de dano com pouca vida continua valendo.
+
 ## 1.6.1 · 10/11/2026 · Preparação para a Play Store
 
 ### Mudanças

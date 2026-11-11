@@ -2,6 +2,56 @@
 
 As versões mais novas ficam em cima.
 
+## 1.9.3 · 11/11/2026 · Luz da tela
+
+### Melhorias
+- **Centro da tela um pouco mais claro:** uma luz suave em volta do herói, e a área sem escurecimento no meio ficou maior.
+- **Bordas da tela bem mais escuras:** os cantos quase pretos, o que deixa o herói e os inimigos próximos em destaque. Vale também para a escuridão que aumenta com o passar da noite.
+
+## 1.9.2 · 11/11/2026 · Experiência e desafios
+
+### Balanceamento
+- **Experiência a partir do nível 20: 33% a menos.** Cada cristal vale 67% do normal depois que o herói chega ao nível 20. Até o nível 19 nada muda.
+- **Recompensas dos desafios diários dez vezes maiores:** Caçada (fácil) 150 de ouro, Resistência (médio) 250 e Caçador de Chefes (difícil) 400. Antes, 15, 25 e 40.
+
+## 1.9.1 · 11/11/2026 · Caveira Uivante
+
+### Mudanças
+- **Necromancer com ataque novo, a Caveira Uivante:** no lugar do giro da foice, ele lança uma caveira verde que persegue o inimigo e explode numa pequena área, soltando almas. Dano de 17 na explosão, a cada 1,3 s.
+- Como agora é projétil, cada nível do ataque básico dá +1 caveira (no nível 5, 5 caveiras por disparo).
+- Projéteis que perseguem inimigos (Caveira Uivante e os Mísseis Arcanos do Arcanista) agora miram em inimigos diferentes quando há mais de um projétil.
+
+## 1.9.0 · 11/11/2026 · Desafios diários
+
+### Novidades
+- **3 desafios diários no lugar do Desafio Diário antigo.** Valem em qualquer partida, com qualquer herói e mapa, e renovam à meia-noite:
+  - **Fácil, Caçada:** derrote 500 monstros. Recompensa: 15 de ouro.
+  - **Médio, Resistência:** sobreviva 20 minutos, somando as partidas do dia. Recompensa: 25 de ouro.
+  - **Difícil, Caçador de Chefes:** derrote um chefe. Recompensa: 40 de ouro.
+- A tela mostra o progresso de cada desafio, o tempo até os próximos e um botão para resgatar o ouro.
+- Durante a partida aparece um aviso quando um desafio é concluído, e o botão do menu ganha um "!" enquanto houver ouro para resgatar.
+
+### Mudanças
+- O desafio antigo (herói, mapa e regra sorteados, com 45 de ouro) foi removido.
+- A conquista "Disciplina" agora pede os 3 desafios de um mesmo dia.
+
+## 1.8.3 · 11/11/2026 · Mais projéteis no ataque básico
+
+### Balanceamento
+- **Heróis que atiram projéteis ganham +1 projétil por nível do ataque básico**, em vez de mais área. No nível 5 são 4 projéteis a mais por disparo, abertos em leque. Vale para Mago Aprendiz, Midas, Walker, Cronos, Pyra, Bruxa do Pântano, Ladino das Sombras, Alquimista, Arcanista e Apostador.
+- Os heróis de golpe, feixe ou pisão (Guardian, Necromancer, Berserker, Sacerdotisa, Colosso e Domadora de Feras) continuam ganhando área e alcance.
+- O dano (+25% por nível) e a recarga (6% menor por nível) continuam iguais para todos.
+
+## 1.8.2 · 11/11/2026 · Fonte do combo
+
+### Melhorias
+- **Nova fonte no combo:** o contador do lado direito, o aviso "COMBO x50!" no meio da tela e o "COMBO QUEBRADO" agora usam a Press Start 2P, a clássica letra de fliperama 8-bit.
+
+## 1.8.1 · 11/11/2026 · Aviso de combo
+
+### Melhorias
+- **Aviso de combo no meio da tela:** os tracinhos em volta do "COMBO x25!", "x50!" e outros marcos foram trocados por faíscas e estrelinhas que sobem atrás do texto e somem.
+
 ## 1.8.0 · 11/11/2026 · Ataque básico aprimorável
 
 ### Novidades

@@ -2,6 +2,17 @@
 
 As versões mais novas ficam em cima.
 
+## 1.8.0 · 11/11/2026 · Ataque básico aprimorável
+
+### Novidades
+- **O ataque básico de cada herói agora sobe de nível**, do 1 ao 5. Ele aparece como opção ao subir de nível, com o retrato do herói e a etiqueta "ATAQUE · NÍVEL".
+- Cada nível dá **+25% de dano**, **6% menos recarga** e **+8% de área e alcance**. No nível 5, o ataque básico dá o dobro de dano, recarrega 24% mais rápido e cobre 32% mais área.
+- O nível do ataque aparece no arsenal, no retrato do herói.
+- Vale para todos os 16 heróis. O aprimoramento não ocupa espaço de magia nem de passiva.
+
+### Balanceamento
+- O Banquete automático só acontece quando o ataque básico também estiver no nível máximo.
+
 ## 1.7.0 · 11/11/2026 · Códigos de resgate
 
 ### Novidades

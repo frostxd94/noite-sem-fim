@@ -2,6 +2,103 @@
 
 As versões mais novas ficam em cima.
 
+## 1.14.3 · 11/11/2026 · Etiqueta "Bloqueado"
+
+### Correções
+- **Escolha seu herói:** a etiqueta "Bloqueado" era cortada ("BLOQ...") nos heróis de nome comprido, como Ladino das Sombras e Caçadora de Vampiros. Agora ela fica presa na borda de cima do painel, sempre inteira. Com a tela deitada, vai para o canto esquerdo, para não ficar embaixo do contador de ouro.
+- Se um nome não couber na largura da tela, a letra diminui até ele aparecer inteiro.
+
+## 1.14.2 · 11/11/2026 · Seus heróis na tela inicial
+
+### Melhorias
+- **Tela inicial:** todos os heróis que você já desbloqueou aparecem juntos no chão do cemitério, embaixo do menu. Cada herói novo que você compra entra no grupo.
+  - Antes só apareciam 6 heróis fixos, e os bloqueados viravam sombras quase invisíveis. Agora os bloqueados não aparecem.
+  - Quando não cabem numa fila, formam fileiras: os primeiros (do mais barato ao mais caro) ficam na frente, e as fileiras de trás aparecem um pouco mais altas e mais escuras.
+  - Os heróis do lado direito olham para o centro.
+
+## 1.14.1 · 11/11/2026 · Heróis em ordem de preço
+
+### Melhorias
+- **Escolha seu herói:** ao tocar em Jogar, os heróis aparecem do mais barato ao mais caro. A ordem é Mago Aprendiz (grátis), Midas, Walker, Pyromania, Alquimista, depois os de 650, os de 750 (incluindo a Caçadora), os de 850 (incluindo o Lobisomem) e, por último, a Arcanista. Os pontinhos embaixo do nome seguem a mesma ordem.
+
+## 1.14.0 · 11/11/2026 · A Caçadora e o Lobisomem
+
+### Novidades
+- **Novo herói: Caçadora de Vampiros (750 de ouro).** Chapéu de abas, casaco vinho e uma besta de prata.
+  - **Bônus:** +25% de dano contra chefes e elites.
+  - **Ataque básico, Besta de Prata:** um virote prateado com rastro de luz que atravessa até 3 inimigos. Ganha um virote a mais por nível do ataque.
+  - **Habilidade, Chuva de Estacas (24s):** marca o chefe por perto (ou o maior grupo de monstros) com um círculo prateado que segue o alvo. Logo depois, 22 estacas de prata caem do céu, ferem e atordoam os monstros por meio segundo. O chefe sente o dano, mas não fica atordoado.
+- **Novo herói: Lobisomem (850 de ouro).** Fera roxa de olhos vermelhos, desenhada com mais detalhes que os outros heróis.
+  - **Bônus:** +20 de vida máxima. Na Lua de Sangue fica 30% mais forte e 20% mais rápido, e brilha em vermelho. Com ele, a Lua de Sangue aparece mais vezes.
+  - **Ataque básico, Garras:** três rasgos vermelhos em leque à frente.
+  - **Habilidade, Uivo da Lua (28s):** uiva com ondas de choque vermelhas, fere, empurra e atordoa quem está em volta. Depois vira fera por 8 segundos: fica maior, com contorno vermelho, 40% mais rápido, e as garras passam a acertar em volta com quase o dobro de força.
+## 1.13.2 · 11/11/2026 · Texto da Onda
+
+### Correções
+- **Descrição da Onda:** agora fala em "onda azul com crista de espuma", como ela aparece no jogo. Antes dizia "onda escura", o que não combinava com o visual.
+
+## 1.13.1 · 11/11/2026 · Meteoro em brasa
+
+### Melhorias
+- **Nova animação do Meteoro:** agora cai uma rocha escura com rachaduras de lava acesas, girando, envolta num brilho laranja que ilumina o chão e os monstros. Ela deixa um rastro de brasas e fumaça.
+- **Impacto:** clarão quente, pedaços de rocha voando e quicando, nuvem de poeira, brasas subindo e uma cratera com a borda brilhando. O fogo no chão, o dano e a área continuam iguais.
+- Vale também para a evolução Apocalipse. No celular, o número de partículas é menor para não pesar.
+
+## 1.13.0 · 11/11/2026 · Tutorial da primeira noite
+
+### Novidades
+- **Tutorial rápido na primeira partida:** caixas curtas, no estilo da Pausa, ensinam passo a passo enquanto você joga.
+  1. **Mova-se:** no celular, arrastar o dedo; no computador, W A S D ou setas. O relógio e os monstros só começam depois do primeiro passo.
+  2. **Suas magias são automáticas:** uma seta aponta para a magia no HUD.
+  3. **Pegue as gemas:** uma seta aponta para a gema mais próxima no chão. Termina quando você sobe de nível pela primeira vez.
+  4. **Muito bem!:** lembra de escolher melhorias e sobreviver até o amanhecer.
+- **Rever o tutorial:** nas Configurações, o botão "Ver o tutorial de novo" ativa o tutorial para a próxima partida.
+- Quem já tinha jogado antes desta versão não vê o tutorial automaticamente.
+- Durante o tutorial, a dica da esquiva espera a próxima partida.
+
+## 1.12.2 · 11/11/2026 · Onda mais calma
+
+### Melhorias
+- **A Onda anda mais devagar:** cerca de 30% mais lenta. O trajeto agora dura pouco mais de 1 segundo, e dá para ver a onda atravessar a horda. O alcance, o dano e o empurrão continuam iguais.
+
+## 1.12.1 · 11/11/2026 · Barra do celular e chama do nível
+
+### Melhorias
+- **O nível do herói agora aparece numa chama de alma azul**, no lugar da caveira, ao lado da barra de experiência. A chama tremula e solta faíscas azuis que sobem e somem. O número é branco com contorno escuro, para ler bem sobre a chama.
+
+### Correções
+- **A barra de notificações do celular (hora, bateria) não cobre mais o jogo.** O HUD (nível, barra de experiência, magias, tempo), os menus, a pausa, a loja e os avisos começam logo abaixo dela. As setas que apontam para o chefe e o baú também respeitam a barra. A barra de gestos, embaixo, também é respeitada. No computador nada muda.
+
+## 1.12.0 · 11/11/2026 · Magia nova: Onda
+
+### Novidades
+- **Onda (magia grátis, elemento água):** uma onda azul-escura sai na direção em que você anda, abre enquanto avança, acerta cada inimigo uma vez e arrasta a horda um pouco para trás. O chefe leva o dano, mas não é empurrado. Por ser dano em área, passa pelo escudo do Legionário.
+- **Inimigos molhados:** quem é atingido pela Onda fica molhado por alguns segundos, pingando água e com uma poça nos pés.
+- **Sinergia Condutor (Onda + Relâmpago):** o Relâmpago causa +30% de dano em inimigos molhados.
+- **Evolução Tsunami (Onda no nível 8 + Botas Aladas):** duas ondas de uma vez, para frente e para trás, mais largas, mais longas e mais fortes.
+- **Equilíbrio:** contra a horda, no nível 5, rende o mesmo que o Orbe Arcano. É a magia grátis mais fraca contra chefe: o valor dela é empurrar a horda.
+
+## 1.11.1 · 11/11/2026 · Pyromania
+
+### Melhorias
+- **A heroína Pyra agora se chama Pyromania.** Só o nome mudou; habilidades, preço e progresso continuam iguais.
+
+## 1.11.0 · 11/11/2026 · Chefes justos e Necromancer equilibrado
+
+### Balanceamento
+- **Todo ataque de chefe avisa com pelo menos 0,6 segundo de antecedência.** A Investida do Senhor da Noite avisava com só 0,3 s, e o primeiro círculo da Chuva de Sangue caía em cima do herói com 0,48 s: não dava tempo de reagir. Quando um ataque tem vários avisos em sequência, a sequência inteira é adiada junto, mantendo a ordem. O dano e a velocidade dos chefes não mudaram.
+- **O primeiro chefe da noite (2:00) ataca no ritmo antigo**, uma magia a cada 4 segundos em vez de 2. Os chefes seguintes continuam rápidos.
+- **Necromancer:** no máximo 5 aliados erguidos ao mesmo tempo (era 10), e o dano dos aliados caiu de 1,5 para 1,25 vez o do monstro original. Os 5 esqueletos do Exército dos Mortos continuam vindo além do limite.
+
+## 1.10.1 · 11/11/2026 · Visual dos aliados e novo Esqueleto
+
+### Melhorias
+- **Novo visual do Esqueleto Guerreiro:** agora com escudo redondo de madeira, espada enferrujada erguida e tanga de pano, no mesmo estilo detalhado do Zumbi e do Brutamontes. Ele ficou do tamanho do Zumbi (a área de colisão é a mesma de antes). Vale para o inimigo, para os esqueletos do Exército dos Mortos e para o retrato no Bestiário.
+- **Novo visual dos aliados do Necromancer ("contorno de alma"):** os mortos erguidos mantêm as cores do monstro, só um pouco mais escuras, com um contorno verde-neon e olhos verdes acesos. Antes eram o inimigo com um filtro verde por cima. A aura verde no chão ficou um pouco mais forte.
+
+### Correções
+- **Esqueletos do Exército dos Mortos:** com o filtro verde, os esqueletos chamados pela habilidade ficavam com pele verde e pareciam o antigo Carniçal. Agora mantêm a cor de osso.
+
 ## 1.10.0 · 11/11/2026 · Aliados do Necromancer
 
 ### Melhorias

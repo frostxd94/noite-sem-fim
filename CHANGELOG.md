@@ -2,6 +2,24 @@
 
 As versões mais novas ficam em cima.
 
+## 1.10.0 · 11/11/2026 · Aliados do Necromancer
+
+### Melhorias
+- **Os aliados crescem junto com a noite:** vida e dano dos mortos erguidos acompanham o fortalecimento dos monstros com o tempo, o mapa, o modo Pesadelo e a Lua de Sangue. Os que já estão de pé também se atualizam, então um aliado erguido no começo não fica para trás.
+- **Cada aliado luta com o poder que tinha:**
+  - O Arqueiro da Legião atira 3 flechas de longe.
+  - A Bruxa lança uma bola verde que explode numa pequena área.
+  - A Gárgula mergulha atravessando os inimigos.
+  - O Invocador de Ossos chama 2 esqueletos temporários.
+  - O Carniçal Explosivo agora também pode ser erguido: ele corre até os inimigos e explode.
+  - Arqueiro e Bruxa mantêm distância dos inimigos.
+- **Exército dos Mortos e esqueletos do Invocador não ocupam mais vaga:** enquanto estão em campo, o Necromancer continua erguendo aliados normais até o limite de 10. O contador embaixo do herói mostra só os aliados fixos.
+
+## 1.9.4 · 11/11/2026 · Herói sem círculo
+
+### Melhorias
+- **Saiu o círculo azul pontilhado em volta do herói.** Era só um enfeite de luz no chão, sem função no jogo.
+
 ## 1.9.3 · 11/11/2026 · Luz da tela
 
 ### Melhorias

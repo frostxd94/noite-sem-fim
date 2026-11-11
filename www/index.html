@@ -1714,7 +1714,7 @@ function newGame(startWeapon,charId='mago',opt={}){
   if(MODE.rule==='glass'){ P.maxHp=P.hp=Math.round(P.maxHp*0.5); P.dmgMul*=2; }
   runGold=0; banked=false; lastEarn=0;
   if(startWeapon) P.weapons[startWeapon] = 1;
-  P.basicT=0.4;
+  P.basicT=0.4; P.basicLv=1;
   if(charId==='cronos') P.weapons.hour = 1;
   if(charId==='alchemist'){ const pool=Object.keys(WDEF).filter(id=>!WDEF[id].excl && id!==startWeapon && spellOwn(id)); P.weapons[pool[Math.floor(Math.random()*pool.length)]] = 2; } // a magia sorteada já vem no nível 2
   enemies=[]; projs=tagArr([]); gems=[]; fx=tagArr([]); texts=[]; parts=[]; wt={}; minions=[]; timeStop=0;
@@ -1792,6 +1792,7 @@ function hurt(e,dmg,dx,dy,kb){
   if(P.rage>0) mul*=1.6;
   if(P.lucky>0) mul*=2;
   if(P.relics.claw && (e.boss||e.elite)) mul*=1.25;
+  if(CUR_SRC==='basic') mul*=bDmg();
   // sinergias entre magias
   if(CUR_SRC==='bolt' && e.slow>0){ mul*=2; col='#9fe0ff'; syn('shatter',e); }
   else if(CUR_SRC==='meteor' && e.root>0){ mul*=2; col='#ffd23a'; syn('crush',e); }
@@ -3468,7 +3469,7 @@ function showLevelUp(avoid){
   ovb.querySelectorAll('.lu-card').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
   // Reroll: troca as opções deste nível. São 3 por partida.
   const rr=document.getElementById('rr');
-  if(rr) rr.onclick=()=>{ if(state!=='levelup' || !(P.rerolls>0)) return; P.rerolls--; showLevelUp(ch.filter(c=>c.k==='w'||c.k==='p').map(key)); };
+  if(rr) rr.onclick=()=>{ if(state!=='levelup' || !(P.rerolls>0)) return; P.rerolls--; showLevelUp(ch.filter(c=>c.k==='w'||c.k==='p'||c.k==='b').map(key)); };
 }
 // Aviso de evolução no cartão: o que falta para a magia evoluir, ou qual magia a passiva faz evoluir
 function luEvo(c){
@@ -3487,6 +3488,7 @@ function luEvo(c){
 }
 // Só as mudanças principais do feitiço (antes ► depois), em linha
 function luStats(c){
+  if(c.k==='b') return `<span class="lu-st">${bStatRows(c.l).map(([n,a,b])=>`<em>${n} ${a}►<b>${b}</b></em>`).join('')}</span>`;
   if(c.k!=='w') return '';
   const b=c.l?WDEF[c.id].st(c.l):null, a=WDEF[c.id].st(c.l+1);
   const ks=Object.keys(a).filter(k=>LBL[k] && (!b || LBL[k][1](b[k])!==LBL[k][1](a[k]))).slice(0,3);
@@ -3729,7 +3731,7 @@ function showWin(bonus=0,unlocked='',dailyMsg='',secret=false){
 function arsenalHTML(){
   const B=BASIC[P.char], slot=(img,lv,cls,title)=>`<div class="pz-slot ${cls||''}" title="${title}"><img src="${img}">${lv!=null?`<i>${lv}</i>`:''}</div>`;
   const ws=Object.entries(P.weapons), ps=Object.entries(P.passives);
-  return (B?slot(PORTRAIT[P.char],null,'atk',B.name):'')+ws.map(([id,l])=>slot(P.evo&&P.evo[id]?EVO_ICON_URL[id]:ICON_URL[id],l,P.evo&&P.evo[id]?'evo':'',wname(id))).join('')+ps.map(([id,l])=>slot(ICON_URL[id],l,'pas',PDEF[id].name)).join('')+Object.keys(P.relics||{}).map(id=>slot(ICON_URL[id],null,'rel',RELIC[id].name)).join('')
+  return (B?slot(PORTRAIT[P.char],P.basicLv>1?P.basicLv:null,'atk',B.name+' · nível '+(P.basicLv||1)):'')+ws.map(([id,l])=>slot(P.evo&&P.evo[id]?EVO_ICON_URL[id]:ICON_URL[id],l,P.evo&&P.evo[id]?'evo':'',wname(id))).join('')+ps.map(([id,l])=>slot(ICON_URL[id],l,'pas',PDEF[id].name)).join('')+Object.keys(P.relics||{}).map(id=>slot(ICON_URL[id],null,'rel',RELIC[id].name)).join('')
     +(ws.length?'':'<div class="pz-empty">Suba de nível para aprender magias.</div>');
 }
 function pzStats(){
@@ -3983,6 +3985,7 @@ function doEvolve(id){
 const wslots=()=>MODE.rule==='bound'?3:WSLOTS;
 function buildPool(){
   const pool=[];
+  if(BASIC[P.char] && (P.basicLv||1)<BMAX) pool.push({k:'b',id:P.char,l:P.basicLv||1}); // ataque básico do herói também sobe de nível
   for(const id in WDEF){ if(WDEF[id].excl && WDEF[id].excl!==P.char) continue; const l=P.weapons[id]||0; if(!l && !spellOwn(id)) continue; // magia ainda não comprada não aparece
     if(!l && Object.keys(P.weapons).length>=wslots()) continue; if(l<WMAX) pool.push({k:'w',id,l}); }
   for(const id in PDEF){ const l=P.passives[id]||0; if(!l && Object.keys(P.passives).length>=PSLOTS) continue; if(l<PMAX) pool.push({k:'p',id,l}); }
@@ -3992,6 +3995,7 @@ const evoList=()=>Object.keys(EVO).filter(evoReady).map(id=>({k:'evo',id}));
 function applyUpgrade(c){
   if(c.k==='evo') doEvolve(c.id);
   else if(c.k==='w') P.weapons[c.id]=(P.weapons[c.id]||0)+1;
+  else if(c.k==='b') P.basicLv=Math.min(BMAX,(P.basicLv||1)+1);
   else if(c.k==='p'){ P.passives[c.id]=(P.passives[c.id]||0)+1; PDEF[c.id].apply(); }
   else if(c.k==='heal') healP(P.maxHp);
   else if(c.k==='mystery') mysteryCard();
@@ -4000,6 +4004,9 @@ function upgradeInfo(c){
   if(c.k==='evo') return {icon:EVO_ICON_URL[c.id],name:EVO[c.id].name,tag:'EVOLUÇÃO',desc:EVO[c.id].desc,lore:`${WDEF[c.id].name} no nível máximo + ${PDEF[EVO[c.id].p].name}.`,stats:`<div class="st up"><span>Efeito</span><b>${EVO[c.id].desc}</b></div>`};
   if(c.k==='mystery') return {icon:CARD_URL,name:'Carta Misteriosa',tag:'APOSTA',desc:'Pode dar 1 ou 2 melhorias, moedas... ou nada.',lore:'O Apostador nunca sabe o que vai virar. É exatamente por isso que ele joga.',
     stats:'<div class="st"><span>Nada</span><b>12%</b></div><div class="st"><span>+'+MYST_GOLD+' moedas</span><b>15%</b></div><div class="st up"><span>1 melhoria</span><b>33%</b></div><div class="st up"><span>2 melhorias</span><b>40%</b></div>'};
+  if(c.k==='b'){ const B=BASIC[c.id], nl=c.l+1;
+    return {icon:PORTRAIT[c.id],name:B.name,tag:`ATAQUE · NÍVEL ${nl}`,desc:nl>=BMAX?'Nível máximo: o ataque básico no auge.':'Fortalece o ataque básico do herói.',lore:B.desc,lvl:c.l,max:BMAX,
+      stats:bStatRows(c.l).map(([n,a,b])=>`<div class="st up"><span>${n}</span><b>${a} ► ${b}</b></div>`).join('')}; }
   if(c.k==='heal') return {icon:ICON_URL.meat,name:'Banquete',desc:'Recupera toda a vida.',lore:'Nada mais a aprender. Coma e recupere as forças.',lvl:0,max:0,stats:''};
   const d=c.k==='w'?WDEF[c.id]:PDEF[c.id];
   return {icon:ICON_URL[c.id],name:c.k==='w'?wname(c.id):d.name,tag:c.l?`NÍVEL ${c.l+1}`:'NOVO!',desc:c.k==='w'&&c.l?'Fortalece o feitiço.':d.desc,lore:d.lore,lvl:c.l,max:c.k==='w'?WMAX:PMAX,
@@ -5048,9 +5055,19 @@ const BASIC={
   tamer:{name:'Chicotada',desc:'Estala o chicote numa linha à frente.',cd:0.95},
   gambler:{name:'Carta Cortante',desc:'Joga uma carta que atravessa todos os inimigos.',cd:1.05},
 };
+// Ataque básico também sobe de nível (até 5): mais dano, recarga menor e área/alcance maiores
+const BMAX=5;
+const bDmg =(l=P.basicLv||1)=>1+0.25*(l-1);   // nível 5: dano x2
+const bCd  =(l=P.basicLv||1)=>1-0.06*(l-1);   // nível 5: recarga 24% menor
+const bArea=(l=P.basicLv||1)=>1+0.08*(l-1);   // nível 5: área e alcance +32%
+function bStatRows(l){
+  const B=BASIC[P.char], pc=v=>'+'+Math.round((v-1)*100)+'%', s=v=>v.toFixed(2).replace('.',',')+'s';
+  return [['Dano',pc(bDmg(l)),pc(bDmg(l+1))],['Recarga',s(B.cd*bCd(l)),s(B.cd*bCd(l+1))],['Área',pc(bArea(l)),pc(bArea(l+1))]];
+}
 function basicAim(){ const t=nearestList(460)[0]; return t?Math.atan2(t.y-P.y,t.x-P.x):Math.atan2(P.fy,P.fx); }
-function bp(ang,spd,o){ projs.push(Object.assign({k:'bp',x:P.x,y:P.y-6,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,g:0,hit:new Set(),trail:[],pierce:1,life:1.2,r:7,dmg:10},o)); }
+function bp(ang,spd,o){ const p=Object.assign({k:'bp',x:P.x,y:P.y-6,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,g:0,hit:new Set(),trail:[],pierce:1,life:1.2,r:7,dmg:10},o); const A=bArea(); p.r*=A; p.life*=A; if(p.aoe) p.aoe*=A; projs.push(p); }
 function basicSwing(ang,r,arc,dmg,kb,col,st){
+  r*=bArea();
   query(P.x,P.y,r+40,e=>{ const dx=e.x-P.x, dy=e.y-P.y, d=Math.hypot(dx,dy); if(d>r+e.r) return;
     if(arc<TAU-0.01){ let da=Math.atan2(dy,dx)-ang; da=Math.atan2(Math.sin(da),Math.cos(da)); if(Math.abs(da)>arc/2+0.2) return; }
     hurt(e,dmg,dx,dy,kb); });
@@ -5059,10 +5076,10 @@ function basicSwing(ang,r,arc,dmg,kb,col,st){
 // Machadada do Berserker: o machado desce no chão à frente e acerta todos na área do impacto
 const CHOP={reach:60,r:74,dmg:24,kb:230};
 function axeChop(ang){
-  const cx=P.x+Math.cos(ang)*CHOP.reach, cy=P.y+Math.sin(ang)*CHOP.reach;
-  query(cx,cy,CHOP.r+40,e=>{ const dx=e.x-cx, dy=e.y-cy; if(Math.hypot(dx,dy)>CHOP.r+e.r) return; hurt(e,CHOP.dmg,e.x-P.x,e.y-P.y,CHOP.kb); });
+  const A=bArea(), R=CHOP.r*A, cx=P.x+Math.cos(ang)*CHOP.reach*A, cy=P.y+Math.sin(ang)*CHOP.reach*A;
+  query(cx,cy,R+40,e=>{ const dx=e.x-cx, dy=e.y-cy; if(Math.hypot(dx,dy)>R+e.r) return; hurt(e,CHOP.dmg,e.x-P.x,e.y-P.y,CHOP.kb); });
   const cracks=[]; for(let i=0;i<7;i++){ const g=ang+Math.PI+(i/6-0.5)*Math.PI*1.6+rand(-0.15,0.15); cracks.push({g,len:rand(0.55,1)}); }
-  fx.push({k:'swing',st:'chop',x:cx,y:cy,px:P.x,py:P.y,ang,r:CHOP.r,cracks,col:'#c8c8d4',life:0.34,max:0.34});
+  fx.push({k:'swing',st:'chop',x:cx,y:cy,px:P.x,py:P.y,ang,r:R,cracks,col:'#c8c8d4',life:0.34,max:0.34});
   for(let i=0;i<10;i++){ const g=Math.random()*TAU, s=rand(60,170); if(parts.length<550) parts.push({x:cx+Math.cos(g)*10,y:cy+Math.sin(g)*10,vx:Math.cos(g)*s,vy:Math.sin(g)*s-60,life:rand(0.25,0.45),col:i%3?'#6a5a48':'#a89880',s:2}); }
   shake=Math.max(shake,0.1);
   beep(110,0.14,'square',0.04,-50,'bas',0.05); beep(60,0.18,'sawtooth',0.03,-20,'chop',0.05);
@@ -5088,6 +5105,7 @@ function drawChopPx(f){
   F.globalAlpha=1;
 }
 function basicBeam(ang,len,w,dmg,col,st){
+  len*=bArea();
   const cx=Math.cos(ang), cy=Math.sin(ang), ox=P.x, oy=P.y-6;
   query(ox+cx*len/2,oy+cy*len/2,len/2+40,e=>{ const dx=e.x-ox, dy=e.y-oy, al=dx*cx+dy*cy, pp=Math.abs(-dx*cy+dy*cx); if(al>-e.r && al<len+e.r && pp<w/2+e.r) hurt(e,dmg,cx,cy,st==='whip'?120:40); });
   fx.push({k:'beamfx',x:ox,y:oy,ang,len,w,col,st,life:0.2,max:0.2});
@@ -5122,7 +5140,7 @@ function updateBasic(dt){
   const B=BASIC[P.char]; if(!B) return;
   P.basicT=(P.basicT??0)-dt; if(P.basicT>0) return;
   if(!nearestList(520).length){ P.basicT=0.2; return; }
-  P.basicT=B.cd*P.cdMul*(P.overload>0?0.5:1);
+  P.basicT=B.cd*bCd()*P.cdMul*(P.overload>0?0.5:1);
   const s0=CUR_SRC; CUR_SRC='basic'; fireBasic(); CUR_SRC=s0;
 }
 function basicProjStep(p,dt){

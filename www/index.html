@@ -608,6 +608,16 @@ fetch('fonts/pixelify-700.woff2',{method:'HEAD'}).then(r=>{ if(!r.ok) throw 0; }
   .sw.on i{background:#6a4a0a}.sw.on i::after{left:23px;background:#ffd23a}
   .sw b{display:block;color:#ffe9a8;font-size:15px;letter-spacing:1px;text-transform:uppercase}.sw small{font-size:12px;color:#9a8cb0}
   .cfg-tip{font-size:12px;color:#8a7aa0;margin:6px 0 14px;min-height:8px}
+  .cfg-code{display:flex;gap:8px;margin:0 0 6px}
+  .cfg-code input{flex:1;min-width:0;box-sizing:border-box;font-family:'Pixelify Sans',monospace;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#ffe9a8;background:#07040b;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #4a3a68;padding:10px 12px;outline:none}
+  .cfg-code input::placeholder{color:#5a4a70;letter-spacing:1px;text-transform:none}
+  .cfg-code input:focus{box-shadow:inset 0 0 0 2px #ffd23a}
+  .cfg-code .pbtn{flex:none;margin:0;padding:10px 14px;font-size:14px}
+  .cfg-code input.shake{animation:cshake .3s steps(6)}
+  @keyframes cshake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .cfg-msg{font-size:13px;min-height:18px;margin:0 0 12px;text-align:left;color:#8a7aa0}
+  .cfg-msg.ok{color:#9aff5a}.cfg-msg.bad{color:#ff6a7a}
+  @media (max-width:420px){ .cfg-code input{letter-spacing:.5px;font-size:15px;padding:10px 8px}.cfg-code .pbtn{padding:10px 10px} }
   @media (max-height:520px){ .cfgbtn{top:10px;left:10px;font-size:13px;padding:5px 9px 5px 6px}.cfgbtn img{width:18px;height:18px}
     .cfg-row{padding:6px 10px;margin-bottom:6px}.sw{padding:6px 10px}.cfg-tip{margin:4px 0 8px} }
   @media (max-width:340px){ .cfgbtn span{display:none} }
@@ -1626,11 +1636,11 @@ const SAVE_KEY = 'noiteSemFim_v1';
 function loadSave(){
   const st0=()=>({kills:0,killsBy:{},bosses:0,wins:0,evos:0,maxTime:0,mapsWon:{},nmWins:0,daily:0,maxRelics:0,maxMinions:0,noHit:0,
     maxKills:0,maxCombo:0,runs:0,timeTotal:0,heroRuns:{},dmgBy:{},goldTotal:0,moon:0,moonSeen:0,rolls:0});
-  const def={gold:0,chars:{mago:true},up:{},noAds:false,txs:[],st:st0(),ach:{},maps:{cemetery:true},dailyDone:0,lastMap:'cemetery',syn:{},fam:{owned:{},eq:null},opt:{mus:1,sfx:1,mute:false},spells:{}};
+  const def={gold:0,chars:{mago:true},up:{},noAds:false,txs:[],st:st0(),ach:{},maps:{cemetery:true},dailyDone:0,lastMap:'cemetery',syn:{},fam:{owned:{},eq:null},opt:{mus:1,sfx:1,mute:false},spells:{},codes:{}};
   try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && typeof s.gold==='number') return {gold:s.gold,chars:Object.assign({mago:true},s.chars),up:Object.assign({},s.up),noAds:!!s.noAds,txs:Array.isArray(s.txs)?s.txs:[],
     st:Object.assign(st0(),s.st),ach:Object.assign({},s.ach),maps:Object.assign({cemetery:true},s.maps),dailyDone:s.dailyDone||0,lastMap:s.lastMap||'cemetery',rank:Array.isArray(s.rank)?s.rank:[],
     syn:Object.assign({},s.syn),fam:{owned:Object.assign({},s.fam&&s.fam.owned),eq:(s.fam&&s.fam.eq)||null},
-    opt:Object.assign({mus:1,sfx:1,mute:false},s.opt),spells:Object.assign({},s.spells)}; }catch(e){}
+    opt:Object.assign({mus:1,sfx:1,mute:false},s.opt),spells:Object.assign({},s.spells),codes:Object.assign({},s.codes)}; }catch(e){}
   return def;
 }
 function saveGame(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }catch(e){} }
@@ -1638,6 +1648,20 @@ let SAVE = loadSave();
 // som: aplica o que o jogador deixou guardado nas Configurações
 { const o=SAVE.opt, c=v=>Math.max(0,Math.min(1,+v)); VOL.mus=isFinite(+o.mus)?c(o.mus):1; VOL.sfx=isFinite(+o.sfx)?c(o.sfx):1; muted=!!o.mute; }
 function saveOpt(){ SAVE.opt={mus:VOL.mus,sfx:VOL.sfx,mute:muted}; saveGame(); if(MUS.bus) MUS.bus.gain.value=0.45*VOL.mus; }
+// ---- Códigos de resgate (Configurações) ----
+// Cada código vale uma vez por save. Ficam guardados como "impressão digital" (FNV-1a) para não aparecerem escritos no código.
+// Para criar outro: calcule codeHash('SEUCODIGO') no console e acrescente aqui.
+const GAME_CODES={ 'eefb75fb':{gold:10000} }; // METROPOLITANAFM
+function codeNorm(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+function codeHash(s){ let h=2166136261>>>0; for(const ch of codeNorm(s)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h.toString(16).padStart(8,'0'); }
+function redeemCode(raw){
+  const c=codeNorm(raw); if(!c) return {ok:false,msg:'Digite um código.'};
+  const k=codeHash(c), def=GAME_CODES[k];
+  if(!def) return {ok:false,msg:'Código inválido. Confira as letras e tente de novo.'};
+  if(SAVE.codes[k]) return {ok:false,msg:'Este código já foi usado.'};
+  SAVE.codes[k]=Date.now(); if(def.gold) SAVE.gold+=def.gold; saveGame();
+  return {ok:true,msg:`Código resgatado! +${def.gold.toLocaleString('pt-BR')} de ouro`};
+}
 // MODO TESTE: libera todos os personagens sem gravar no save. Mude para false antes de publicar.
 const TEST_UNLOCK_ALL = false;
 // UNLOCK é o que o jogo consulta de verdade; começa igual ao modo teste (e os testes podem desligar sem mexer no arquivo)
@@ -3090,8 +3114,17 @@ function showSettings(){
     ${row('vmus','Música',VOL.mus)}${row('vsfx','Efeitos',VOL.sfx)}
     <button class="sw${muted?' on':''}" id="vmute" role="switch" aria-checked="${muted}"><i></i><span><b>Silenciar tudo</b><small>${muted?'O som está desligado':'Desliga a música e os efeitos de uma vez'}</small></span></button>
     <div class="cfg-tip">${IS_TOUCH?'':'Atalho: a tecla M liga e desliga o som em qualquer tela.'}</div>
+    <div class="pz-sub">Códigos</div>
+    <form class="cfg-code" id="cform" autocomplete="off"><input id="ccode" type="text" maxlength="24" placeholder="Digite o código" aria-label="Código do jogo" autocapitalize="characters" spellcheck="false"><button class="pbtn" id="credeem" type="submit">Resgatar</button></form>
+    <div class="cfg-msg" id="cmsg" role="status"></div>
     <div class="pz-btns"><button class="pbtn play" id="back">Voltar</button></div>
   </div></div>`);
+  const cin=document.getElementById('ccode'), cmsg=document.getElementById('cmsg');
+  cin.oninput=()=>{ const p=cin.selectionStart; cin.value=cin.value.toUpperCase(); cin.setSelectionRange(p,p); cmsg.textContent=''; cmsg.className='cfg-msg'; };
+  document.getElementById('cform').onsubmit=e=>{ e.preventDefault(); const r=redeemCode(cin.value);
+    cmsg.textContent=r.msg; cmsg.className='cfg-msg '+(r.ok?'ok':'bad');
+    if(r.ok){ cin.value=''; beep(988,0.1,'square',0.05); setTimeout(()=>beep(1319,0.2,'square',0.05),110); for(let i=0;i<3;i++) setTimeout(()=>beep(1760+i*200,0.06,'square',0.03),260+i*70); }
+    else { beep(160,0.18,'sawtooth',0.04); cin.classList.remove('shake'); void cin.offsetWidth; cin.classList.add('shake'); } };
   const wire=(id,key,test)=>{ const el=document.getElementById(id), out=document.getElementById(id+'v');
     el.oninput=()=>{ VOL[key]=el.value/100; el.style.setProperty('--v',el.value+'%'); out.textContent=el.value+'%'; if(MUS.bus) MUS.bus.gain.value=0.45*VOL.mus; };
     el.onchange=()=>{ saveOpt(); if(test) test(); }; };
@@ -3724,6 +3757,7 @@ function togglePause(){
 
 // ================== Entrada ==================
 addEventListener('keydown',e=>{
+  if(e.target && e.target.tagName==='INPUT' && e.target.type==='text') return; // digitando um código: não aciona atalhos
   keys[e.code]=true;
   if(state==='play' && (e.code==='Space'||e.code==='KeyE'||e.code==='ShiftLeft'||e.code==='ShiftRight')){ e.preventDefault(); useSkill(); }
   if(e.code==='Escape'||e.code==='KeyP') togglePause();

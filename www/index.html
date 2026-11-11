@@ -5005,7 +5005,7 @@ const BASIC={
   necro:{name:'Foice Sombria',desc:'Gira a foice em volta, ferindo quem estiver perto.',cd:1.3},
   pyra:{name:'Brasas',desc:'Três brasas em leque na direção do inimigo.',cd:1.0},
   witch:{name:'Gota Venenosa',desc:'Uma gota que estoura em veneno numa pequena área.',cd:1.2},
-  berserker:{name:'Machado Arremessado',desc:'Machado pesado que atravessa tudo em linha.',cd:1.5},
+  berserker:{name:'Machadada',desc:'Crava o machado no chão à frente e fere todos numa área, empurrando para longe.',cd:1.4},
   priestess:{name:'Raio de Luz',desc:'Feixe sagrado instantâneo que atravessa a fila.',cd:1.15},
   rogue:{name:'Adagas Gêmeas',desc:'Duas adagas rápidas no inimigo mais próximo.',cd:0.65},
   alchemist:{name:'Frasco Volátil',desc:'Frasco que explode em fogo onde acerta.',cd:1.25},
@@ -5021,6 +5021,37 @@ function basicSwing(ang,r,arc,dmg,kb,col,st){
     if(arc<TAU-0.01){ let da=Math.atan2(dy,dx)-ang; da=Math.atan2(Math.sin(da),Math.cos(da)); if(Math.abs(da)>arc/2+0.2) return; }
     hurt(e,dmg,dx,dy,kb); });
   fx.push({k:'swing',x:P.x,y:P.y,ang,r,arc,col,st,life:st==='stomp'?0.3:0.2,max:st==='stomp'?0.3:0.2});
+}
+// Machadada do Berserker: o machado desce no chão à frente e acerta todos na área do impacto
+const CHOP={reach:60,r:74,dmg:24,kb:230};
+function axeChop(ang){
+  const cx=P.x+Math.cos(ang)*CHOP.reach, cy=P.y+Math.sin(ang)*CHOP.reach;
+  query(cx,cy,CHOP.r+40,e=>{ const dx=e.x-cx, dy=e.y-cy; if(Math.hypot(dx,dy)>CHOP.r+e.r) return; hurt(e,CHOP.dmg,e.x-P.x,e.y-P.y,CHOP.kb); });
+  const cracks=[]; for(let i=0;i<7;i++){ const g=ang+Math.PI+(i/6-0.5)*Math.PI*1.6+rand(-0.15,0.15); cracks.push({g,len:rand(0.55,1)}); }
+  fx.push({k:'swing',st:'chop',x:cx,y:cy,px:P.x,py:P.y,ang,r:CHOP.r,cracks,col:'#c8c8d4',life:0.34,max:0.34});
+  for(let i=0;i<10;i++){ const g=Math.random()*TAU, s=rand(60,170); if(parts.length<550) parts.push({x:cx+Math.cos(g)*10,y:cy+Math.sin(g)*10,vx:Math.cos(g)*s,vy:Math.sin(g)*s-60,life:rand(0.25,0.45),col:i%3?'#6a5a48':'#a89880',s:2}); }
+  shake=Math.max(shake,0.1);
+  beep(110,0.14,'square',0.04,-50,'bas',0.05); beep(60,0.18,'sawtooth',0.03,-20,'chop',0.05);
+}
+function drawChopPx(f){
+  const a=f.life/f.max, k=1-a, x=lx(f.x), y=ly(f.y), R=f.r/FXS, px=lx(f.px), py=ly(f.py-6);
+  // 1) o golpe: arco do machado descendo do ombro até o chão (primeiro terço)
+  if(k<0.4){ const t=k/0.4, a0=f.ang-1.9, a1=f.ang-1.9+2.2*Math.min(1,t*1.6), L=Math.hypot(x-px,y-py)+2;
+    F.globalAlpha=1-t*0.6; F.fillStyle='#eef2fa';
+    for(let g=a0; g<=a1; g+=0.08){ for(let rr=L*0.55; rr<=L; rr+=1.5) F.fillRect(Math.round(px+Math.cos(g)*rr),Math.round(py+Math.sin(g)*rr),1,1); }
+    F.globalAlpha=1; }
+  // 2) o impacto: anel que abre, rachaduras e o machado cravado
+  const ia=Math.min(1,a*1.6);
+  F.globalAlpha=ia*0.35; F.fillStyle='#ff3a2a'; pxEllipseFill(F,x,y,Math.round(R*(0.5+0.5*Math.min(1,k*3))),Math.round(R*(0.5+0.5*Math.min(1,k*3))*0.6));
+  F.globalAlpha=ia; F.fillStyle='#e8e2d0'; const rr=Math.round(R*(0.45+0.55*Math.min(1,k*2.2)));
+  for(let i=0;i<28;i++){ const g=i/28*TAU; F.fillRect(Math.round(x+Math.cos(g)*rr),Math.round(y+Math.sin(g)*rr*0.6),2,1); }
+  F.fillStyle='#3a2a1a';
+  for(const c of f.cracks){ let cx=x, cy=y; const n=Math.round(R*c.len*Math.min(1,k*3)/3);
+    for(let s=0;s<n;s++){ cx+=Math.cos(c.g+(s%2?0.35:-0.35))*3; cy+=Math.sin(c.g+(s%2?0.35:-0.35))*3*0.6; F.fillRect(Math.round(cx),Math.round(cy),2,1); } }
+  if(k>0.25){ F.globalAlpha=Math.min(1,a*2.5);
+    F.fillStyle='#6a4a2a'; F.fillRect(x-1,y-9,2,8);
+    F.fillStyle='#8a8a98'; F.fillRect(x-4,y-2,8,3); F.fillStyle='#c8c8d4'; F.fillRect(x-3,y-3,6,2); F.fillStyle='#eef2fa'; F.fillRect(x-3,y-3,6,1); }
+  F.globalAlpha=1;
 }
 function basicBeam(ang,len,w,dmg,col,st){
   const cx=Math.cos(ang), cy=Math.sin(ang), ox=P.x, oy=P.y-6;
@@ -5043,7 +5074,7 @@ function fireBasic(){
     case 'necro': basicSwing(a,72,TAU,12,80,'#5aff8a','spin'); beep(180,0.12,'sawtooth',0.02,-40,'bas',0.05); break;
     case 'pyra': for(const o of [-0.24,0,0.24]) bp(a+o,380,{st:'ember',dmg:11,pierce:2,col:'#ff6a1a',life:0.8}); beep(300,0.08,'sawtooth',0.02,-100,'bas',0.05); break;
     case 'witch': bp(a,320,{st:'drop',dmg:0,aoe:46,adm:11,col:'#9aff5a',life:0.85}); break;
-    case 'berserker': bp(a,330,{st:'axe',dmg:20,pierce:999,life:1.1,col:'#c8c8d4',rot:0,r:10,kb:160}); beep(160,0.1,'sawtooth',0.025,-40,'bas',0.05); break;
+    case 'berserker': axeChop(a); break;
     case 'priestess': basicBeam(a,240,18,15,'#fff6c0','holy'); beep(1400,0.08,'triangle',0.02,-300,'bas',0.05); break;
     case 'rogue': for(const o of [-0.07,0.07]) bp(a+o,620,{st:'dagger',dmg:11,pierce:2,col:'#c8ccd8',life:0.7,r:5}); beep(2000,0.03,'square',0.012,-800,'bas',0.05); break;
     case 'alchemist': bp(a,300,{st:'flask',dmg:0,aoe:50,adm:13,col:'#ff8a3a',life:0.8}); break;
@@ -5084,6 +5115,7 @@ function drawBasicProjPx(p){
   }
 }
 function drawSwingPx(f){
+  if(f.st==='chop') return drawChopPx(f);
   const a=f.life/f.max, k=1-a, x=lx(f.x), y=ly(f.y-6), R=f.r/FXS;
   F.globalAlpha=Math.min(1,a*1.8); F.fillStyle=f.col;
   if(f.st==='stomp'){ pxRing(F,x,y,Math.round(R*(0.35+0.65*k))); pxRing(F,x,y,Math.max(1,Math.round(R*(0.25+0.6*k)))); for(let i=0;i<10;i++){ const g=i/10*TAU; F.fillRect(Math.round(x+Math.cos(g)*R*k),Math.round(y+Math.sin(g)*R*k*0.6),2,1); } }

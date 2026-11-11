@@ -1481,7 +1481,7 @@ for(const k in SPR) SPR[k].ice = SPR[k].frames.map(f=>tintOf(f,'rgba(140,210,255
 const ENEMY_KEYS=['bat','ghoul','skel','brute','boss','spider','hag','knight','ghost','queen','lich','dragon','reaper','shield','summoner','mimic','moon','bomber','archer','garg'];
 for(const k of ENEMY_KEYS) SPR[k].gold = SPR[k].frames.map(f=>tintOf(f,'#ffd23a'));
 for(const k of ENEMY_KEYS) SPR[k].stone = SPR[k].frames.map(f=>tintOf(f,'rgba(200,170,110,0.55)'));
-for(const k of ['bat','ghoul','skel','brute','spider','hag','knight','ghost','shield','summoner','archer','garg']) SPR[k].ally = SPR[k].frames.map(f=>tintOf(f,'rgba(70,255,140,0.42)'));
+for(const k of ['bat','ghoul','skel','brute','spider','hag','knight','ghost','shield','summoner','bomber','archer','garg']) SPR[k].ally = SPR[k].frames.map(f=>tintOf(f,'rgba(70,255,140,0.42)'));
 // Lobo companheiro da Domadora (aliado com cores próprias)
 SPR.wolf = sprite(["............K.K...","...........KDKDK..","..........KDDDDDK.","K........KDGgEGDK.","KK......KDGGGGGGNK",".KK...KKDGGGGgKKK.","..KKKKDDDDDDDDK...",".KDDDDGGGGGgGGK...","KDGgGGGGGGggGK....","KGGGGGGGGGggGK...."],[
   ["KGK.KGK..KGK.KGK..","KK..KK...KK..KK..."],[".KGKKGK...KGKKGK..",".KK.KK....KK.KK..."]],
@@ -1629,7 +1629,7 @@ const CHARS = {
   walker:   {name:'Walker',       spr:'walker',   price:200, bonus:'+20% de velocidade.', lore:'Andarilho dos ermos. Nunca dormiu duas noites no mesmo lugar.'},
   guardian: {name:'Guardian',     spr:'guardian', price:300, bonus:'Após 30s sem levar dano, o próximo golpe dispara um grito que anula todo dano por 3s.', lore:'Último paladino da ordem da torre. Seu grito faz os mortos recuarem.'},
   cronos:   {name:'Cronos',       spr:'cronos',   price:350, bonus:'Sem bônus passivo, mas já começa com a Ampulheta.', lore:'Guardião da ampulheta do fim dos tempos. Para ele, a noite passa devagar.'},
-  necro:    {name:'Necromancer',  spr:'necro',    price:400, bonus:'Inimigos mortos se erguem para lutar ao seu lado. Aliados: 1 por nível, até 10.', lore:'Expulso da academia por conversar com os mortos. Os mortos responderam.'},
+  necro:    {name:'Necromancer',  spr:'necro',    price:400, bonus:'Inimigos mortos se erguem para lutar ao seu lado, com os poderes que tinham, e ficam mais fortes junto com a noite. Aliados: 1 por nível, até 10.', lore:'Expulso da academia por conversar com os mortos. Os mortos responderam.'},
   pyra:     {name:'Pyra',         spr:'pyra',     price:250, bonus:'Bola de Fogo e Meteoro causam +30% de dano e as chamas duram 30% mais.', lore:'Nasceu na cratera de um vulcão. O cabelo dela nunca parou de queimar.'},
   witch:    {name:'Bruxa do Pântano', spr:'witch', price:300, bonus:'Uma aura de lama deixa lentos e envenena os inimigos perto dela (3 de dano por segundo, +0,5 por nível).', lore:'Mora onde a névoa nunca sobe. Quem entra no pântano dela anda devagar para sempre.'},
   berserker:{name:'Berserker',    spr:'berserker',price:350, bonus:'Quanto menos vida, mais dano: até +50% com a vida quase no fim.', lore:'Um guerreiro do norte que só sorri quando está sangrando.'},
@@ -1748,7 +1748,7 @@ function newGame(startWeapon,charId='mago',opt={}){
   P.basicT=0.4; P.basicLv=1;
   if(charId==='cronos') P.weapons.hour = 1;
   if(charId==='alchemist'){ const pool=Object.keys(WDEF).filter(id=>!WDEF[id].excl && id!==startWeapon && spellOwn(id)); P.weapons[pool[Math.floor(Math.random()*pool.length)]] = 2; } // a magia sorteada já vem no nível 2
-  enemies=[]; projs=tagArr([]); gems=[]; fx=tagArr([]); texts=[]; parts=[]; wt={}; minions=[]; timeStop=0;
+  enemies=[]; projs=tagArr([]); gems=[]; fx=tagArr([]); texts=[]; parts=[]; wt={}; minions=[]; allyShots=[]; timeStop=0;
   setMusic('game');
   time=0; kills=0; spawnAcc=0; nextBoss=MODE.rule==='bosses'?60:120; nextSwarm=60; pendingLv=0; bladeAng=0; shake=0; wonShown=false; boss=null;
   state='play'; hideOv();
@@ -1846,11 +1846,23 @@ function hurt(e,dmg,dx,dy,kb){
 // ---- Necromancer: aliados erguidos dos mortos ----
 const maxMinions = ()=>Math.min(10,P.lv);
 const WITCH_R = 110;
+let allyShots=[];
+// aliados fixos do Necromancer (os temporários da habilidade e do Invocador não ocupam vaga)
+const allyCount=()=>{ let n=0; for(const m of minions) if(m.hk && m.ttl===undefined && !m.dead) n++; return n; };
+// a força dos aliados acompanha a dos monstros da partida (tempo, mapa, Pesadelo, Lua de Sangue)
+function allyStats(m){
+  const d=EDEF[m.type], t=time, k=1+0.03*((P.lv||1)-1);
+  const hm=1+Math.min(t,300)/60*0.4+Math.max(0,t-300)/60*0.5;
+  const mh=d.hp*4*m.hk*k*(1+t/400)*(MODE.nightmare?1.5:1);
+  m.dmg=d.dmg*1.5*m.dk*k*hm*MAPS[MODE.map].mul*(MODE.nightmare?2:1)*(RUN.blood>0?1.5:1);
+  m.hp=m.maxHp?m.hp*mh/m.maxHp:mh; m.maxHp=mh;
+}
+function makeAlly(type,x,y,o){
+  const d=EDEF[type], m=Object.assign({type,x,y,r:d.r,hk:1,dk:1,spd:Math.max(d.spd,140),atk:0,rise:0.5,ph:Math.random()*TAU,face:1,tgt:null,abT:rand(0.4,1.4)},o);
+  allyStats(m); minions.push(m); SAVE.st.maxMinions=Math.max(SAVE.st.maxMinions,minions.length); return m;
+}
 function raiseMinion(e){
-  const d=EDEF[e.type], k=1+0.1*(P.lv-1);
-  minions.push({type:e.type,x:e.x,y:e.y,r:d.r,hp:d.hp*4*k,maxHp:d.hp*4*k,dmg:d.dmg*1.5*k,spd:Math.max(d.spd,140),
-    atk:0,rise:0.5,ph:Math.random()*TAU,face:1,tgt:null});
-  SAVE.st.maxMinions=Math.max(SAVE.st.maxMinions,minions.length);
+  makeAlly(e.type,e.x,e.y);
   sparks(e.x,e.y,'#5aff8a',10,160);
   texts.push({x:e.x,y:e.y-e.r-8,t:'ERGA-SE',life:0.8,col:'#7aff9a'});
   beep(196,0.35,'triangle',0.04,-90,'raise',0.1);
@@ -1860,17 +1872,27 @@ function updateMinions(dt){
   for(const m of minions){
     m.ph+=dt*8;
     if(m.ttl!==undefined){ m.ttl-=dt; if(m.ttl<=0) m.hp=0; }
+    if(m.hk) allyStats(m);
     if(m.rise>0){ m.rise-=dt; continue; }
     const pd=Math.hypot(P.x-m.x,P.y-m.y);
-    if(pd>Math.hypot(W,H)*0.7){ const a=Math.random()*TAU; m.x=P.x+Math.cos(a)*60; m.y=P.y+Math.sin(a)*60; m.tgt=null; }
+    if(pd>Math.hypot(W,H)*0.7){ const a=Math.random()*TAU; m.x=P.x+Math.cos(a)*60; m.y=P.y+Math.sin(a)*60; m.tgt=null; m.dashT=0; }
     if(!m.tgt || m.tgt.dead || Math.hypot(m.tgt.x-P.x,m.tgt.y-P.y)>360){
       m.tgt=null; let bd=320;
       query(m.x,m.y,320,o=>{ if(o.prop) return; const d=Math.hypot(o.x-m.x,o.y-m.y); if(d<bd && Math.hypot(o.x-P.x,o.y-P.y)<360){ bd=d; m.tgt=o; } });
     }
+    if(m.hk) allyAbility(m,dt);
+    if(m.hp<=0 && m.boom){ m.dead=true; continue; }
+    if(m.dashT>0){ // Gárgula aliada: mergulho que atravessa os inimigos
+      m.dashT-=dt; const v=560*dt; m.x+=Math.cos(m.dashA)*v; m.y+=Math.sin(m.dashA)*v;
+      query(m.x,m.y,m.r+40,o=>{ if(o.prop || m.dhit.has(o) || Math.hypot(o.x-m.x,o.y-m.y)>=m.r+o.r+4) return; m.dhit.add(o); hurt(o,m.dmg*1.6,Math.cos(m.dashA),Math.sin(m.dashA),260); sparks(o.x,o.y,'#5aff8a',5,140); });
+      if(parts.length<550) parts.push({x:m.x,y:m.y,vx:0,vy:0,life:0.25,col:'#5aff8a',s:2});
+      continue;
+    }
     let tx,ty;
     if(m.tgt){ tx=m.tgt.x; ty=m.tgt.y; } else { const a=m.ph*0.05+minions.indexOf(m)*TAU/minions.length; tx=P.x+Math.cos(a)*50; ty=P.y+Math.sin(a)*50; }
-    const dx=tx-m.x, dy=ty-m.y, d=Math.hypot(dx,dy)||1, stop=m.tgt?m.r+m.tgt.r-2:6;
+    const dx=tx-m.x, dy=ty-m.y, d=Math.hypot(dx,dy)||1, ranged=m.hk&&ALLY_RANGED[m.type], stop=m.tgt?(ranged?170:m.r+m.tgt.r-2):6;
     if(d>stop){ const v=Math.min(d-stop,m.spd*dt); m.x+=dx/d*v; m.y+=dy/d*v; }
+    else if(ranged && m.tgt && d<120){ const v=m.spd*0.6*dt; m.x-=dx/d*v; m.y-=dy/d*v; } // atiradores recuam
     if(Math.abs(dx)>2) m.face=dx>0?1:-1;
     m.atk-=dt;
     query(m.x,m.y,m.r+40,o=>{
@@ -1881,6 +1903,57 @@ function updateMinions(dt){
     if(m.hp<=0){ m.dead=true; for(let i=0;i<8;i++) if(parts.length<550) parts.push({x:m.x,y:m.y,vx:rand(-1,1)*110,vy:rand(-1,1)*110,life:rand(0.3,0.6),col:i%2?'#5aff8a':'#1a3a24',s:rand(2,3)}); }
   }
   minions=minions.filter(m=>!m.dead);
+  updateAllyShots(dt);
+}
+// cada monstro erguido usa a habilidade que tinha como inimigo
+const ALLY_RANGED={archer:1,hag:1};
+function allyAbility(m,dt){
+  const tg=m.tgt; m.abT-=dt;
+  if(m.type==='summoner'){ m.kids=(m.kids||[]).filter(k=>!k.dead);
+    if(m.abT<=0 && tg && m.kids.length<4){ m.abT=7;
+      for(let i=0;i<2;i++){ const a=i*Math.PI+rand(-0.5,0.5), x=m.x+Math.cos(a)*30, y=m.y+Math.sin(a)*30;
+        m.kids.push(makeAlly('skel',x,y,{hk:0.5,dk:0.6,ttl:8,rise:0.4}));
+        fx.push({k:'ring',x,y:y+8,r:22,col:'#5aff8a',life:0.45,max:0.45}); sparks(x,y+8,'#5aff8a',8,120); }
+      beep(150,0.35,'triangle',0.03,-60,'asummon',0.2); }
+    return; }
+  if(!tg) return;
+  const ta=Math.atan2(tg.y-m.y,tg.x-m.x), td=Math.hypot(tg.x-m.x,tg.y-m.y);
+  if(m.type==='archer' && m.abT<=0 && td<330){ m.abT=1.8;
+    for(const o of [-0.18,0,0.18]) allyShots.push({k:'arrow',x:m.x,y:m.y-6,a:ta+o,v:340,r:5,dmg:m.dmg*0.7,life:1.1});
+    beep(1300,0.06,'square',0.015,-700,'aarch',0.12); }
+  else if(m.type==='hag' && m.abT<=0 && td<320){ m.abT=2.2;
+    allyShots.push({k:'orb',x:m.x,y:m.y-6,a:ta,v:240,r:6,dmg:m.dmg*1.4,life:1.5,aoe:34});
+    beep(500,0.1,'triangle',0.015,-300,'ahag',0.12); }
+  else if(m.type==='garg' && m.abT<=0 && !(m.dashT>0) && td>40 && td<260){ m.abT=3.5;
+    m.dashA=ta; m.dashT=Math.min(0.45,(td+60)/560); m.dhit=new Set(); m.face=Math.cos(ta)>0?1:-1;
+    beep(500,0.2,'sawtooth',0.015,400,'agarg',0.15); }
+  else if(m.type==='bomber' && td<m.r+tg.r+8){ // corre até o inimigo e explode
+    m.hp=0; m.boom=true;
+    query(m.x,m.y,110,o=>{ if(Math.hypot(o.x-m.x,o.y-m.y)<72+o.r) hurt(o,m.dmg*3,o.x-m.x,o.y-m.y,300); });
+    fx.push({k:'boom',x:m.x,y:m.y,r:72,life:0.35,max:0.35}); fx.push({k:'ring',x:m.x,y:m.y,r:80,col:'#5aff8a',life:0.4,max:0.4});
+    sparks(m.x,m.y,'#5aff8a',14,220); shake=Math.max(shake,0.08); beep(80,0.35,'sawtooth',0.04,-40,'aboom',0.1); }
+}
+function updateAllyShots(dt){
+  if(!allyShots.length) return;
+  CUR_SRC='minion';
+  for(const s of allyShots){
+    s.x+=Math.cos(s.a)*s.v*dt; s.y+=Math.sin(s.a)*s.v*dt; s.life-=dt;
+    query(s.x,s.y,s.r+40,o=>{ if(s.life<=0 || o.prop || Math.hypot(o.x-s.x,o.y-s.y)>=s.r+o.r) return;
+      s.life=0;
+      if(s.aoe){ query(s.x,s.y,s.aoe+40,q=>{ if(Math.hypot(q.x-s.x,q.y-s.y)<s.aoe+q.r) hurt(q,s.dmg,q.x-s.x,q.y-s.y,120); });
+        fx.push({k:'ring',x:s.x,y:s.y,r:s.aoe,col:'#5aff8a',life:0.3,max:0.3}); }
+      else hurt(o,s.dmg,Math.cos(s.a),Math.sin(s.a),80);
+      sparks(s.x,s.y,'#5aff8a',4,110); });
+  }
+  allyShots=allyShots.filter(s=>s.life>0);
+}
+function drawAllyShotsPx(){
+  for(const s of allyShots){ const x=lx(s.x), y=ly(s.y);
+    if(s.k==='arrow'){ const c=Math.cos(s.a), n=Math.sin(s.a);
+      F.fillStyle='#1a3a24'; for(let i=1;i<6;i++) F.fillRect(Math.round(x-c*i),Math.round(y-n*i),1,1);
+      F.fillStyle='#c8ffd8'; F.fillRect(Math.round(x),Math.round(y),1,1); F.fillStyle='#5aff8a'; F.fillRect(Math.round(x-c*6),Math.round(y-n*6),1,1); }
+    else { const p=Math.floor(time*12)%2; F.fillStyle=p?'#5aff8a':'#2a8a4a'; pxCircleFill(F,x,y,3); F.fillStyle='#e8ffe8'; F.fillRect(x-1,y-1,2,2); }
+  }
 }
 function kill(e){
   if(e.reaper){ e.hp=e.maxHp; return; }
@@ -1888,7 +1961,7 @@ function kill(e){
   RUN.kills[e.type]=(RUN.kills[e.type]||0)+1; SAVE.st.kills++; SAVE.st.killsBy[e.type]=(SAVE.st.killsBy[e.type]||0)+1;
   dqAdd('kills',1);
   if(kills%100===0){ gems.push({x:e.x,y:e.y,kind:'bigheart',v:0}); sparks(e.x,e.y,'#ff4a5a',10,160); }
-  if(P.char==='necro' && !e.boss && SPR[e.type].ally && !e.wall && minions.length<maxMinions() && Math.random()<0.3) raiseMinion(e);
+  if(P.char==='necro' && !e.boss && SPR[e.type].ally && !e.wall && allyCount()<maxMinions() && Math.random()<0.3) raiseMinion(e);
   if(e.type==='mimic'){ for(let i=0;i<14;i++) gems.push({x:e.x,y:e.y,kind:'coin',v:1,vx:Math.cos(i/14*TAU)*rand(120,220),vy:Math.sin(i/14*TAU)*rand(120,220),fly:0.5});
     gems.push({x:e.x,y:e.y,kind:'heart',v:0}); sparks(e.x,e.y,'#ffd23a',20,240); beep(1320,0.2,'square',0.04,400); }
   if(P.char==='priestess' && P.healBudget>0 && P.hp<P.maxHp){ const h=Math.min(P.healBudget,P.maxHp*0.01); P.healBudget-=h; healP(h);
@@ -2361,7 +2434,7 @@ function update(dt){
 
   updateWeapons(dt);
   updateProjs(dt);
-  if(minions.length) updateMinions(dt);
+  if(minions.length||allyShots.length) updateMinions(dt);
   enemies = enemies.filter(e=>!e.dead);
 
   for(const g of gems){
@@ -2427,7 +2500,6 @@ function draw(){
   const visE = enemies.filter(e=>vis(e.x,e.y,e.r+60)).sort((a,b)=>a.y-b.y);
 
   // ---- camada 8-bit de baixo: sombras, luz, aura, coletáveis ----
-  F.fillStyle=PAT.blue; pxCircleFill(F,lx(P.x),ly(P.y),34);
   for(const e of visE){
     if(e.boss){ F.fillStyle=PAT.red; pxCircleFill(F,lx(e.x),ly(e.y),Math.round((e.r*1.8+Math.sin(e.ph*0.5)*4)/FXS)); }
     if(e.sumCast>0){ const x=lx(e.x), y=ly(e.y+e.r*0.9), r=Math.round(10+(0.9-e.sumCast)*14); F.fillStyle=Math.floor(time*12)%2?'#b07aff':'#5a2a98'; pxRing(F,x,y,r); pxRing(F,x,y,Math.max(2,r-5));
@@ -2500,6 +2572,7 @@ function draw(){
   for(const e of visE) if(e.root>0) drawVinesPx(e);
   if(P.dash>0 || P.rage>0 || P.overload>0) drawSkillAuraPx();
   for(const p of eprojs) if(vis(p.x,p.y,20)) drawEProjPx(p);
+  if(allyShots.length) drawAllyShotsPx();
   for(const e of visE){
     if(e.warnT>0){ F.fillStyle=Math.floor(time*16)%2?'#ff3a3a':'#ffb0b0'; const x=lx(e.x), y=ly(e.y); for(let d=6;d<(e.type==='garg'?280:150);d+=4) F.fillRect(Math.round(x+Math.cos(e.dashA)*d),Math.round(y+Math.sin(e.dashA)*d),2,2); }
     if(e.casting){ F.fillStyle=Math.floor(time*12)%2?'#c8ff4a':'#4a8a2a'; pxRing(F,lx(e.x),ly(e.y-e.r),4); }
@@ -2524,8 +2597,8 @@ function draw(){
       F.fillStyle=G.active>0?'#ffd23a':G.ready?'#e8f0ff':'#5f8fd0'; F.fillRect(bx,by+3,cf,1);
     }
     if(P.char==='necro'){
-      const mx=maxMinions();
-      for(let i=0;i<mx;i++){ F.fillStyle='#000'; F.fillRect(bx+i*2,by+3,2,2); F.fillStyle=i<minions.length?'#5aff8a':'#24402c'; F.fillRect(bx+i*2,by+3,1,1); }
+      const mx=maxMinions(), an=allyCount();
+      for(let i=0;i<mx;i++){ F.fillStyle='#000'; F.fillRect(bx+i*2,by+3,2,2); F.fillStyle=i<an?'#5aff8a':'#24402c'; F.fillRect(bx+i*2,by+3,1,1); }
     }
     // recarga da esquiva (só aparece enquanto recarrega)
     if(P.rollT>0){ const ry=by+(P.char==='guardian'||P.char==='necro'?6:3), rf=Math.round(20*(1-P.rollT/ROLL_CD));
@@ -4703,8 +4776,8 @@ function useSkill(){
       guardianShout(); P.guard.active=3;
       query(P.x,P.y,170,e=>{ if(Math.hypot(e.x-P.x,e.y-P.y)<150+e.r) hurt(e,40*L,e.x-P.x,e.y-P.y,500); }); break;
     case 'necro':
-      for(let i=0;i<5;i++){ const a=i/5*TAU, d=EDEF.skel, k=1+0.1*(P.lv-1);
-        minions.push({type:'skel',x:P.x+Math.cos(a)*50,y:P.y+Math.sin(a)*50,r:d.r,hp:d.hp*5*k,maxHp:d.hp*5*k,dmg:d.dmg*2*k,spd:150,atk:0,rise:0.5,ph:Math.random()*TAU,face:1,tgt:null,ttl:15});
+      for(let i=0;i<5;i++){ const a=i/5*TAU;
+        makeAlly('skel',P.x+Math.cos(a)*50,P.y+Math.sin(a)*50,{hk:1.25,dk:4/3,spd:150,ttl:15});
         sparks(P.x+Math.cos(a)*50,P.y+Math.sin(a)*50,'#5aff8a',10,160); }
       SAVE.st.maxMinions=Math.max(SAVE.st.maxMinions,minions.length); skRing(110,'#5aff8a'); beep(130,0.6,'sawtooth',0.05,-40); break;
     case 'pyra':

@@ -2,6 +2,134 @@
 
 As versões mais novas ficam em cima.
 
+## 1.17.2 · 17/11/2026 · Botão Loja e endereço no compartilhar
+
+### Mudanças
+- Na tela inicial, o botão "Códex da Noite" agora se chama **Loja** e fica logo abaixo do Jogar, em cima de Desafios Diários.
+- O botão **Configurações** saiu do canto de cima e virou o último botão do menu, embaixo do Tesouro Real. No celular deitado, os botões ficaram um pouco mais juntos para caber tudo sem encostar no rodapé.
+- O cartão de compartilhar resultado agora mostra o endereço do jogo, noite-sem-fim.pages.dev, embaixo. O texto que vai junto com a imagem também traz o endereço, para quem receber poder abrir e jogar.
+
+## 1.17.1 · 16/11/2026 · Escolha de mapa mais simples e Cemitério novo
+
+### Balanceamento
+- **Os pactos da loja ficaram um terço mais fracos.** Os preços continuam os mesmos. Cada nível agora dá:
+  - Vitalidade: +7 de vida máxima (antes +10)
+  - Poder: +3,5% de dano (antes +5%)
+  - Agilidade: +2,5% de velocidade (antes +4%)
+  - Atração: +10% de alcance de coleta (antes +15%)
+  - Sabedoria: +5,5% de experiência (antes +8%)
+  - Cobiça: +7% de ouro (antes +10%)
+- Quem já comprou pactos fica com os mesmos níveis, mas o bônus de cada nível passa a ser o novo.
+
+### Rock Girl
+- **Visual novo, no mesmo estilo dos outros heróis:** cabelo preto comprido com mecha rosa, jaqueta de couro sobre blusa rosa, calça jeans rasgada, coturnos e guitarra preta e rosa. Ela continua do mesmo tamanho dos outros e anda abrindo os pés como eles.
+
+### Cemitério
+- **Novos elementos no chão, no estilo "Velas e ossos":**
+  - O pote redondo virou uma ânfora de barro com alças.
+  - O castiçal virou um grupo de três velas derretidas, com um brilho redondo no lugar do quadrado.
+  - A cruz de pedra virou uma cruz de madeira cravada num monte de terra.
+  - As lápides pequenas do chão ganharam uma caveira, o que deixa as tumbas amaldiçoadas mais fáceis de reconhecer.
+- **Tumba amaldiçoada:** o quadrado verde em volta sumiu. Agora aparecem exclamações verdes em cima dela: três pulando quando você chega perto e uma piscando quando você está longe.
+
+### Mudanças
+- **Nova tela de escolha de mapa, em carrossel.** Um mapa por vez, grande e animado, com o nome e as caveiras de dificuldade em cima da imagem. Troque de mapa pelas setas, deslizando o dedo sobre o mapa, tocando nas bolinhas ou com as setas do teclado.
+- Tudo cabe numa tela só, sem rolar, no celular deitado, no celular em pé e no computador.
+- Saíram o título, a descrição longa, o texto de vida extra e a lista de inimigos. Ficou só uma linha com o perigo do mapa.
+- O Modo Pesadelo virou um botão pequeno na barra de baixo. Ligado, ele deixa a moldura vermelha e mostra o que muda numa linha. Se ainda estiver bloqueado, um aviso diz como liberar.
+- O botão do Familiar só aparece quando você já tem algum.
+- Mapas bloqueados também aparecem no carrossel, com o cadeado e o que falta vencer, e o botão Começar fica apagado neles.
+
+## 1.17.0 · 14/11/2026 · O Bêbado
+
+### Novidades
+- **Novo herói: Bêbado (650 de ouro).** O último cliente da taverna: careca com topete, nariz vermelho, bochechas rosadas, barba por fazer, regata manchada, suspensório e uma garrafa verde na mão.
+  - **Bônus, Cambaleante:** 15% de chance de um golpe passar direto, porque ele cambaleia na hora certa. Aparece "CAMBALEOU!" em cima dele.
+  - **Ataque básico, Vômito:** um jato de vômito cai à frente e espalha, fere todos na área e deixa os monstros lentos. No chão fica uma poça borbulhante que continua ferindo e atrasando quem pisa nela por quase 2 segundos. Cada nível do ataque solta um jato a mais.
+  - **Habilidade, Champagne! (20s):** a rolha voa e um jato de espuma dourada sai para a frente por 3 segundos, como um lança-chamas. O jato fere e empurra os monstros para longe e acompanha a direção em que ele anda.
+
+## 1.16.3 · 13/11/2026 · Esquiva no Shift
+
+### Mudanças
+- **No computador, a esquiva agora fica no Shift** (esquerdo ou direito). Q e C continuam funcionando para quem já se acostumou.
+- O Shift deixou de ativar a habilidade especial, que continua no Espaço e no E.
+- O tutorial, a dica do começo da partida, o aviso "ESQUIVE!" do Lich e do Ceifador e o rodapé da tela inicial agora falam em Shift.
+
+## 1.16.2 · 13/11/2026 · Esquiva no tutorial
+
+### Correções
+- **O tutorial agora ensina a esquiva.** Antes, a primeira partida ensinava a andar, as magias e as gemas, mas a dica da esquiva só aparecia a partir da segunda partida, por poucos segundos. Quem jogava pela primeira vez não aprendia a esquivar.
+- O tutorial tem 4 passos: **Mova-se**, **Esquive**, **Suas magias são automáticas** e **Pegue as gemas**.
+- No passo da esquiva, um anel pulsa em volta do herói com o comando escrito em cima. No celular: "toque com outro dedo"; no computador: "aperte Q". A noite só começa depois de andar e testar a esquiva. Quem não esquivar em 15 segundos segue o tutorial assim mesmo.
+- Quem já fez o tutorial pode ver de novo pelo botão "Ver o tutorial de novo" nas Configurações.
+
+## 1.16.1 · 13/11/2026 · Fonte certa no site novo
+
+### Correções
+- **Fonte do jogo no Cloudflare Pages:** no site novo (noite-sem-fim.pages.dev), as letras de pixel não carregavam e o jogo aparecia com a fonte padrão do sistema. O jogo procurava a fonte num arquivo que não vem junto no site. O Cloudflare respondia com a página do jogo no lugar do arquivo, e o jogo achava que a fonte existia. Agora o jogo confere se o que chegou é mesmo uma fonte; se não for, baixa do Google Fonts, como já fazia no Netlify.
+- O site ganhou uma página de "não encontrado" (`404.html`). Endereços que não existem mostram um aviso com um botão para voltar ao jogo.
+
+## 1.16.0 · 13/11/2026 · Rock Girl
+
+### Novidades
+- **Nova heroína: Rock Girl (750 de ouro).** Morena de cabelo comprido e ondulado, regata preta com caveira, gargantilha, saia xadrez vermelha, meia rasgada, coturnos e uma guitarra em V roxa. Ela é desenhada com mais detalhe que os outros heróis, mas ocupa o mesmo espaço na tela. Ao andar, as pernas se abrem a cada passo, como nos demais.
+  - **Bônus, Ritmo:** magias e ataque básico recarregam 8% mais rápido.
+  - **Ataque básico, Nota Musical:** uma nota rosa e brilhante que balança no ar, deixa um rastro de brilhos e atravessa 2 inimigos. Cada nota toca um som diferente da escala, e cada nível do ataque solta uma nota a mais.
+  - **Habilidade, Solo de Guitarra (22s):** por 5 segundos ela toca um solo. Duas notas saem a cada décimo de segundo em espiral para todos os lados, com uma luz de palco em volta dela. Ela continua andando durante o solo.
+
+## 1.15.4 · 13/11/2026 · Lich perigoso e dica de esquiva
+
+### Mudanças
+- **Lich com magias mais perigosas:**
+  - **Anéis Profanos:** agora são dois anéis de projéteis. O segundo sai logo depois, mais rápido e encaixado nos buracos do primeiro.
+  - **Cruz Profana:** a cruz mira em você e gira em quatro ondas seguidas, varrendo o campo em volta do Lich.
+  - **Túmulos Erguidos:** os túmulos fecham um anel colado em você e, logo depois, cai um no meio. Para sair, esquive por cima do anel.
+- **Dica de esquiva:** quando o Lich ou o Ceifador aparecem, logo depois da apresentação a tela mostra "ESQUIVE!" por alguns segundos. A dica explica o comando (no computador, a tecla Q; no celular, tocar com outro dedo) e avisa que os ataques desse chefe são rápidos.
+- No teste com o robô, quem só anda leva cerca de 3 vezes mais dano do Lich do que antes; quem esquiva no momento certo não leva nada.
+
+## 1.15.3 · 13/11/2026 · Lich e Ceifador mais exigentes
+
+### Mudanças
+- **Lich e Ceifador avisam mais rápido:** a área marcada no chão aparece com metade do tempo original, e os avisos mais curtos têm 0,6 segundo. Só andando, nem sempre dá tempo de sair; a esquiva passa a ser importante contra esses dois.
+- O Rei da Noite Eterna, a Rainha Aranha e o Dragão continuam como na 1.15.1, com aviso de no mínimo 0,85 segundo.
+
+## 1.15.2 · 13/11/2026 · Esquiva e habilidade andando (celular)
+
+### Melhorias
+- **Esquivar sem parar de andar:** com um dedo andando, toque com outro dedo em qualquer lugar da tela e o herói esquiva na direção em que está indo. Os dois toques rápidos com o herói parado continuam funcionando.
+- As dicas da tela inicial e do começo da partida explicam o jeito novo.
+
+### Correções
+- **Habilidade especial andando:** no celular, o botão da habilidade não respondia enquanto um dedo estava na tela para andar. Agora responde na hora do toque, mesmo andando.
+- Um segundo dedo na tela não toma mais o controle do movimento do primeiro.
+
+## 1.15.1 · 13/11/2026 · Chefes com o ritmo de antes
+
+### Mudanças
+- Do segundo chefe em diante, os chefes voltam a usar as habilidades no ritmo de antes da 1.15.0: cerca de 25 por minuto.
+- Continua só o aviso mais longo: a área marcada no chão aparece com quase o tempo original antes da magia cair, e nunca menos de 0,85 segundo.
+- O dano dos chefes nunca mudou: é o mesmo em todas essas versões.
+
+## 1.15.0 · 13/11/2026 · Chefes mais justos e baú com sorteio de relíquia
+
+### Mudanças
+- **O Lobisomem saiu do jogo.** Quem tinha comprado recebe as 850 moedas de volta automaticamente na próxima vez que abrir o jogo, com um aviso na tela. Partidas antigas com ele continuam no Ranking.
+- **Caçadora de Vampiros no mesmo tamanho dos outros heróis.** Ela foi redesenhada menor, mantendo o chapéu de abas, o casaco vinho e a besta de prata.
+- **Novo jeito de andar para todos os heróis:** a cada passo os pés se abrem para os lados, como já acontecia com a Caçadora. Vale no jogo, na tela inicial e na escolha de herói.
+
+### Chefes mais fáceis de desviar
+- Do segundo chefe em diante (Rainha Aranha, Lich, Dragão e os que voltam depois), o aviso no chão dura quase o tempo original, em vez da metade. Nenhum ataque avisa com menos de 0,85 segundo.
+- Eles também usam as habilidades com menos frequência: cerca de 15 por minuto, antes eram 25.
+- No teste com o robô desviando, o dano levado dos ataques avisados caiu cerca de 80% contra a Rainha Aranha e 60% contra o Lich e o Dragão.
+- O primeiro chefe, o Rei da Noite Eterna, continua como estava.
+
+### Baú do chefe
+- A roleta do baú agora só mostra magias que você já liberou. Antes apareciam também magias ainda bloqueadas.
+- **Sorteio da relíquia:** depois das melhorias, a relíquia é sorteada na frente do jogador. O ícone e o nome giram entre as relíquias que você ainda não tem e param na sorteada, com um brilho dourado. O botão "Pegar tudo" aparece no fim do sorteio.
+
+### Correções
+- **Tela inicial no celular:** a moldura do contador de ouro ficava encostada na borda direita e era cortada nos celulares de cantos arredondados. Agora ela fica à mesma distância da borda que o botão Configurações.
+
 ## 1.14.3 · 11/11/2026 · Etiqueta "Bloqueado"
 
 ### Correções
